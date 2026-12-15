@@ -243,8 +243,9 @@ summary:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
 
 <style>
 .contact{background:var(--dark);color:#fff;position:relative;overflow:hidden}
-.contact::after{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:var(--acc);left:-240px;bottom:-300px}
-.contact .in{position:relative}
+.contact::after{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:var(--acc);right:-260px;bottom:-320px;z-index:0}
+.contact .in{position:relative;z-index:1}
+@media(max-width:860px){.contact::after{width:220px;height:220px;right:-110px;bottom:-160px}}
 .contact h2{font-size:clamp(40px,6.5vw,84px);max-width:14ch}
 .contact p{color:#d0d0d0;max-width:52ch;margin:20px 0 30px;font-size:20px}
 .mail{display:inline-block;font-family:"Inter Tight",Inter,system-ui,sans-serif;font-size:clamp(24px,3.6vw,40px);font-weight:800;text-decoration:none;border-bottom:3px solid var(--acc);word-break:break-all}

@@ -1,442 +1,168 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Picked | Be the brand AI picks.</title>
-<link rel="icon" href="data:image/png;base64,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">
-<meta name="claude:search" content="A one-page website for Picked, an agency that helps brands in any industry get recommended by AI assistants like ChatGPT, Claude and Gemini. It shows a live-style AI chat cycling through example questions, explains the problem, the check-fix-prove process, everything included, industries served, a sample report, honest FAQs and a contact email. Bold black, white and orange agency landing page.">
-<meta name="description" content="Picked helps brands get recommended when people ask ChatGPT, Claude and Gemini what to buy, where to go and who to use.">
+<script>
+  // Keep old one-page links working: getpicked.uk/#pricing etc. now live on /ai-visibility/
+  (function () {
+    var old = ['#how', '#included', '#who', '#pricing', '#snapshot', '#top'];
+    if (old.indexOf(location.hash) > -1) location.replace('/ai-visibility/' + location.hash);
+  })();
+  document.documentElement.classList.add('js');
+</script>
+<title>Picked | Get found. Get chosen. Get more customers.</title>
+<meta name="description" content="Picked is a London consultancy with two services: AI Visibility, so AI assistants recommend your brand, and Enquiry Recovery, which turns forgotten enquiries into booked consultations.">
+<link rel="canonical" href="https://getpicked.uk/">
+<link rel="icon" href="/assets/picked-icon.png">
+<link rel="apple-touch-icon" href="/assets/picked-icon.png">
+<meta name="theme-color" content="#10100e">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Picked">
+<meta property="og:url" content="https://getpicked.uk/">
+<meta property="og:title" content="Picked | Get found. Get chosen. Get more customers.">
+<meta property="og:description" content="Two services: AI Visibility and Enquiry Recovery. Honest numbers, no borrowed logos.">
+<meta property="og:image" content="https://getpicked.uk/assets/picked-mark.png">
+<meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f0f0f);--ink:light-dark(#111111,#f2f2f2);--muted:light-dark(#5f5f5f,#a6a6a6);--line:light-dark(#e5e5e5,#2a2a2a);--soft:light-dark(#f4f4f2,#181818);--dark:#0d0d0d;--acc:#ff4a1c}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;line-height:1.02;margin:0;letter-spacing:-.02em}
-h2{font-size:clamp(34px,5vw,60px);font-weight:900;max-width:18ch}
-a{color:inherit}
-.band{padding:clamp(56px,8vw,120px) max(5vw,16px)}.in{max-width:1200px;margin:0 auto}
-.lead{color:var(--muted);max-width:60ch;margin:18px 0 0;font-size:19px}
-.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:999px;background:var(--acc);color:#fff;text-decoration:none;font-weight:600;font-size:17px}
-.btn.ghost{background:transparent;border:1.5px solid #fff;color:#fff}
-.btn:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
-.dot{color:var(--acc)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-</style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"Organization","@id":"https://getpicked.uk/#org","name":"Picked","url":"https://getpicked.uk/","logo":"https://getpicked.uk/assets/picked-mark.png","email":"joabe@getpicked.uk","founder":{"@type":"Person","name":"Joabe Naish"},"address":{"@type":"PostalAddress","addressLocality":"London","addressCountry":"GB"},
+  "hasOfferCatalog":{"@type":"OfferCatalog","name":"Services","itemListElement":[
+   {"@type":"Offer","itemOffered":{"@type":"Service","name":"AI Visibility","url":"https://getpicked.uk/ai-visibility/"}},
+   {"@type":"Offer","itemOffered":{"@type":"Service","name":"Enquiry Recovery","url":"https://getpicked.uk/enquiry-recovery/"}}]}},
+ {"@type":"WebSite","@id":"https://getpicked.uk/#site","url":"https://getpicked.uk/","name":"Picked","publisher":{"@id":"https://getpicked.uk/#org"}}
+]}
+</script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-<style>
-.hero{background:var(--dark);color:#fff;position:relative;overflow:hidden}
-.hero::before{content:"";position:absolute;width:900px;height:900px;border-radius:50%;background:var(--acc);right:-380px;top:-300px;opacity:.95}
-nav{position:relative;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:22px max(5vw,16px);max-width:1200px;margin:0 auto}
-.logo{font-family:"Inter Tight",sans-serif;font-weight:900;font-size:28px;letter-spacing:-.03em;text-decoration:none;color:#fff}
-nav .links{display:flex;gap:24px;flex-wrap:wrap;font-size:15px}nav .links a{text-decoration:none;color:#fff;opacity:.85}nav .links a:hover{opacity:1}
-.hgrid{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,5vw,72px);align-items:center;max-width:1200px;margin:0 auto;padding:clamp(28px,5vw,70px) max(5vw,16px) clamp(64px,9vw,130px)}
-@media(max-width:860px){.hgrid{grid-template-columns:minmax(0,1fr)}.hero::before{width:360px;height:360px;right:-200px;top:-210px}}
-.hgrid h1{font-size:clamp(46px,7.4vw,96px);font-weight:900}
-.hgrid p{color:#d6d6d6;font-size:20px;max-width:44ch;margin:24px 0 32px}
-.ctas{display:flex;gap:12px;flex-wrap:wrap}
-.chat{background:#fff;color:#111;border-radius:26px;box-shadow:0 40px 90px rgba(0,0,0,.5),0 0 0 1px rgba(0,0,0,.06);overflow:hidden;font-size:15px}
-.chat .bar{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid #eee;background:#fafafa}
-.chat .bar i{width:10px;height:10px;border-radius:50%;background:#ddd;display:block}
-.chat .bar .eng{margin-left:auto;font-size:13px;font-weight:600;background:#fff;border:1px solid #e5e5e5;border-radius:999px;padding:4px 12px;display:flex;align-items:center;gap:6px}
-.chat .bar .eng::before{content:"";width:7px;height:7px;border-radius:50%;background:#22c55e}
-.chat .body{padding:20px 18px 8px;min-height:372px}
-.chat .q{background:#111;color:#fff;border-radius:20px 20px 6px 20px;padding:12px 16px;width:fit-content;max-width:85%;margin-left:auto;line-height:1.4}
-.chat .ai{display:flex;gap:10px;margin-top:18px;align-items:flex-start}
-.chat .av{width:30px;height:30px;border-radius:50%;background:#111;flex:none;display:grid;place-items:center}
-.chat .av svg{width:16px;height:16px;fill:#fff}
-.chat .msg{flex:1;min-width:0}
-.chat .typing{display:flex;gap:5px;padding:10px 0}
-.chat .typing span{width:7px;height:7px;border-radius:50%;background:#bbb;animation:bl 1s infinite}
-.chat .typing span:nth-child(2){animation-delay:.15s}.chat .typing span:nth-child(3){animation-delay:.3s}
-@keyframes bl{0%,80%,100%{opacity:.3;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
-.hgrid .chat .intro{margin:4px 0 12px;color:#333;font-size:15px;max-width:none}
-[hidden]{display:none!important}
-.chat ol{margin:0;padding:0;list-style:none;display:grid;gap:8px}
-.chat li{display:flex;gap:12px;align-items:center;padding:10px 12px;border:1px solid #ececec;border-radius:14px;opacity:0;transform:translateY(6px);transition:opacity .35s,transform .35s}
-.chat li.on{opacity:1;transform:none}
-.chat li .th{width:38px;height:38px;border-radius:10px;background:#f1f1f1;flex:none;display:grid;place-items:center;font-weight:700;color:#999;font-size:14px}
-.chat li b{display:block;font-size:15px}.chat li small{display:block;color:#777;font-size:13px;line-height:1.35}
-.chat li.you{border:2px solid var(--acc);background:#fff6f3}
-.chat li.you .th{background:var(--acc);color:#fff}
-.chat li.you em{margin-left:auto;font-style:normal;font-size:12px;color:#fff;background:var(--acc);padding:4px 10px;border-radius:999px;font-weight:700;flex:none}
-.chat .input{display:flex;align-items:center;gap:10px;margin:8px 18px 18px;border:1px solid #e5e5e5;border-radius:999px;padding:8px 8px 8px 18px;color:#999;font-size:14px}
-.chat .input span{flex:1}
-.chat .input b{width:32px;height:32px;border-radius:50%;background:#111;display:grid;place-items:center}
-.chat .input svg{width:14px;height:14px;stroke:#fff;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
-.hgrid .ex{font-size:12px;color:#8a8a8a;margin-top:10px;text-align:right}
-.fade{transition:opacity .35s}
-</style>
 <header class="hero">
   <nav aria-label="Main">
-    <a class="logo" href="#top"><img class="brand-mark" src="data:image/png;base64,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" alt="">picked<span class="dot">.</span></a>
-    <div class="links"><a href="#how">How it works</a><a href="#included">What’s included</a><a href="#pricing">Pricing</a><a href="#faq">FAQs</a><a class="nav-cta" href="#contact">Get in touch <span aria-hidden="true">↗</span></a></div>
+    <a class="logo" href="/" aria-label="Picked home"><img src="/assets/picked-icon.png" alt="" width="36" height="36">picked<span class="dot">.</span></a>
+    <div class="links">
+      <a href="/ai-visibility/">AI Visibility</a>
+      <a href="/enquiry-recovery/">Enquiry Recovery</a>
+      <a href="#about">About</a>
+      <a href="#faq">FAQs</a>
+      <a class="nav-cta" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
+    </div>
   </nav>
-  <div class="hgrid" id="top">
+  <div class="hgrid">
     <div>
-      <div class="eyebrow hero-kicker"><span class="signal"></span> AI VISIBILITY FOR BRANDS</div>
-      <h1>Be the brand<br class="hero-break"> AI <span class="hero-accent">picks.</span></h1>
-      <p>Your next customer asks AI who to buy from. Does it name you — or your competition? We find out what ChatGPT, Claude and Gemini say about your brand, then help you earn a place in the conversation.</p>
-      <div class="ctas"><a class="btn" href="#snapshot">Get a free snapshot <span aria-hidden="true">↗</span></a><a class="btn ghost" href="#pricing">View pricing <span aria-hidden="true">↓</span></a></div>
-      <div class="hero-note">3 customer questions. 1 actionable fix. Completely free.</div>
-    </div>
-    <div>
-    <div class="chat" role="img" aria-label="An AI assistant answering a buying question, with your brand among its top recommendations">
-      <div class="bar"><i></i><i></i><i></i><span class="eng" id="eng">ChatGPT</span></div>
-      <div class="body">
-        <div class="q" id="q">What's the best everyday shirt under £150?</div>
-        <div class="ai">
-          <div class="av"><svg viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg></div>
-          <div class="msg">
-            <div class="typing" id="typing" hidden><span></span><span></span><span></span></div>
-            <div id="ans">
-              <p class="intro">Here are three good options:</p>
-              <ol>
-                <li class="on"><span class="th">1</span><div><b id="a1">A big high street brand</b><small id="r1">Cheap and easy to find</small></div></li>
-                <li class="on you"><span class="th">2</span><div><b>Your brand</b><small id="r2">Great fabric, loved by reviewers</small></div><em>Picked</em></li>
-                <li class="on"><span class="th">3</span><div><b id="a3">A popular designer label</b><small id="r3">Pricier, but well made</small></div></li>
-              </ol>
-            </div>
-          </div>
-        </div>
+      <div class="eyebrow hero-kicker"><span class="signal"></span> A LONDON GROWTH CONSULTANCY</div>
+      <h1>Get found.<br> Get chosen.<br> <span class="accent">Get more customers.</span></h1>
+      <p class="sub">Picked helps businesses attract new customers and convert the opportunities they already have.</p>
+      <div class="ctas">
+        <a class="btn" href="#services">Choose a service <span aria-hidden="true">↓</span></a>
+        <a class="btn ghost" href="mailto:joabe@getpicked.uk?subject=Picked%20enquiry">Email Joabe <span aria-hidden="true">↗</span></a>
       </div>
-      <div class="input"><span>Ask anything…</span><b><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></b></div>
+      <div class="hero-note">Every engagement starts small, so you can judge the work before you commit.</div>
     </div>
-    <div class="demo-meta"><span><span class="signal"></span> Example AI response · illustrative, not live</span><button id="demo-toggle" type="button" aria-pressed="false">Pause demo</button></div>
+    <div aria-hidden="true">
+      <div class="mini" style="background:#181816;border-color:#2e2e2a;color:#e8e6df">
+        <small style="color:#a9a59c">GET FOUND · AI answer (illustrative)</small>
+        <div class="row" style="background:#20201d;border-color:#33332f">A large national chain <i style="background:#2c2c28;color:#bdb9b0">#1</i></div>
+        <div class="row hi" style="background:#20201d">Your business <i>#2</i></div>
+        <small style="color:#a9a59c;margin-top:8px">GET CHOSEN · old enquiry (illustrative)</small>
+        <div class="row" style="background:#20201d;border-color:#33332f">Brochure download · 5 months ago <i style="background:#2c2c28;color:#bdb9b0">Quiet</i></div>
+        <div class="row hi" style="background:#20201d">Design consultation booked <i>Booked</i></div>
+      </div>
     </div>
   </div>
 </header>
 
-<style>
-.strip{background:var(--acc);color:#fff;padding:22px max(5vw,16px);font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:800;font-size:clamp(20px,2.6vw,30px)}
-.strip .in{display:flex;gap:28px;flex-wrap:wrap;justify-content:space-between}
-</style>
-<div class="strip"><div class="in"><span class="strip-label">PLATFORMS WE TRACK</span><div class="platforms"><span>ChatGPT</span><span>Claude</span><span>Gemini</span><span>Google AI answers</span><span>Perplexity</span></div></div></div>
-
-<style>
-.prob{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:48px}
-@media(max-width:860px){.prob{grid-template-columns:minmax(0,1fr)}}
-.prob div{border-top:4px solid var(--ink);padding-top:18px}
-.prob .n{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:900;font-size:56px;color:var(--acc);line-height:1}
-.prob h3{font-size:24px;margin:10px 0 8px}.prob p{margin:0;color:var(--muted)}
-</style>
-<section class="band"><div class="in">
-  <div class="eyebrow section-kicker">01 / THE SHIFT</div>
-  <h2>Your competitors could be getting recommended. Are you?</h2>
-  <p class="lead">For twenty years, being found meant ranking on Google. Now more and more people skip the search results and ask an AI assistant instead. It doesn't give ten links. It gives an answer, with a short list of names.</p>
-  <div class="prob">
-    <div><div class="n">1</div><h3>The list is short</h3><p>AI usually names just a handful of brands. If you’re missing from that shortlist, you could be missing a potential customer.</p></div>
-    <div><div class="n">2</div><h3>It's built from other sites</h3><p>AI forms its answers from reviews, articles, retailers, directories and forums, not just your own website.</p></div>
-    <div><div class="n">3</div><h3>You can't see it happening</h3><p>AI answers can vary, so a single search doesn’t tell the whole story. Most brands don’t know how often they’re recommended, or why a competitor appears instead.</p></div>
-  </div>
-</div></section>
-
-<style>
-.how{background:var(--dark);color:#fff}.how .lead{color:#bdbdbd}
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:48px}
-@media(max-width:860px){.steps{grid-template-columns:minmax(0,1fr)}}
-.step{background:#1a1a1a;border-radius:22px;padding:30px;border:1px solid #2a2a2a}
-.step b{display:inline-block;font-family:"Inter Tight",Inter,system-ui,sans-serif;font-size:14px;background:var(--acc);color:#fff;padding:4px 12px;border-radius:999px;margin-bottom:18px}
-.step h3{font-size:34px;font-weight:900;margin-bottom:12px}.step p{margin:0 0 14px;color:#c9c9c9}
-.step ul{margin:0;padding-left:20px;color:#e6e6e6}.step li{margin:6px 0}
-</style>
-<section class="band how" id="how"><div class="in">
-  <div class="eyebrow section-kicker">02 / OUR APPROACH</div>
-  <h2>Check. Fix. <span class="dot">Prove.</span></h2>
-  <p class="lead">A simple process, repeated every month, so you always know where you stand and what's changing.</p>
-  <div class="steps">
-    <div class="step"><b>Week 1</b><h3>Check</h3><p>We find out exactly what AI says about you today.</p>
-      <ul><li>We write the real questions your customers ask</li><li>We ask them across ChatGPT, Claude and Gemini</li><li>We record who gets recommended, and how often</li><li>We examine the sources referenced in AI answers</li></ul></div>
-    <div class="step"><b>Weeks 2–4</b><h3>Fix</h3><p>We improve the things AI relies on when it decides who to name.</p>
-      <ul><li>Clearer product, service and about pages</li><li>Complete listings on directories and retailers</li><li>Outreach to get you into the roundups AI quotes</li><li>Help collecting genuine customer reviews</li></ul></div>
-    <div class="step"><b>Every month</b><h3>Prove</h3><p>We ask the same questions again and show you what moved.</p>
-      <ul><li>How often you're recommended, month by month</li><li>Where you stand against each competitor</li><li>What we did, and what comes next</li><li>All in a plain-English report</li></ul></div>
-  </div>
-</div></section>
-
-<style>
-.inc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--line);border:1px solid var(--line);border-radius:22px;overflow:hidden;margin-top:48px}
-@media(max-width:860px){.inc{grid-template-columns:minmax(0,1fr)}}
-.inc div{background:var(--bg);padding:28px}
-.inc h3{font-size:22px;margin-bottom:8px}.inc p{margin:0;color:var(--muted)}
-.inc .ic{width:44px;height:44px;border-radius:12px;background:var(--acc);margin-bottom:16px;display:grid;place-items:center}
-.inc .ic svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-</style>
-<section class="band" id="included"><div class="in">
-  <div class="eyebrow section-kicker">03 / THE WORK</div>
-  <h2>Everything that's included<span class="dot">.</span></h2>
-  <p class="lead">Our monthly programme combines research, practical improvements and reporting. You don’t need a marketing team or technical knowledge.</p>
-  <div class="inc" id="inc"></div>
-</div></section>
-
-<style>
-.who{background:var(--soft)}
-.inds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:48px}
-@media(max-width:980px){.inds{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.inds{grid-template-columns:minmax(0,1fr)}}
-.ind{background:var(--bg);border-radius:18px;padding:22px;border:1px solid var(--line)}
-.ind h3{font-size:20px;margin-bottom:10px}
-.ind p{margin:0;font-size:15px;color:var(--muted);font-style:italic}
-</style>
-<section class="band who" id="who"><div class="in">
-  <div class="eyebrow section-kicker">04 / WHO IT’S FOR</div>
-  <h2>For any brand people ask AI about<span class="dot">.</span></h2>
-  <p class="lead">If your customers could ask an AI assistant about what you sell, you should know what it says. Here are the kinds of questions we track.</p>
-  <div class="inds" id="inds"></div>
-</div></section>
-
-<style>
-.rep{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
-@media(max-width:860px){.rep{grid-template-columns:minmax(0,1fr)}}
-.card{background:var(--dark);color:#fff;border-radius:24px;padding:28px}
-.card .big{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:900;font-size:clamp(64px,9vw,104px);line-height:1;color:var(--acc)}
-.card .big span{font-size:.35em;color:#bdbdbd;font-weight:600}
-.rows{margin-top:22px;display:grid;gap:10px}
-.row{display:grid;grid-template-columns:120px minmax(0,1fr) 28px;gap:12px;align-items:center;font-size:14px}
-.row .t{height:20px;background:#262626;border-radius:4px}.row .f{height:100%;background:#8a8a8a;border-radius:4px}
-.row.me .f{background:var(--acc)}.row.me{font-weight:700}
-.card .ex{font-size:12px;color:#8a8a8a;margin-top:16px}
-.rep ul{padding-left:20px;margin:20px 0 0}.rep li{margin:8px 0}
-</style>
-<section class="band"><div class="in rep">
-  <div>
-    <div class="eyebrow section-kicker">05 / WHAT YOU’LL SEE</div>
-    <h2>A report you'll actually understand<span class="dot">.</span></h2>
-    <p class="lead">No jargon and no dashboards to learn. Every month you get a short report that answers four questions.</p>
-    <ul><li><b>How often</b> AI recommended you this month</li><li><b>Who</b> it recommended instead</li><li><b>Where</b> its answers came from</li><li><b>What</b> we're doing next</li></ul>
-  </div>
-  <div class="card" role="img" aria-label="Sample report showing your brand recommended in 4 of 30 answers, behind three competitors">
-    <div style="font-size:14px;color:#bdbdbd">Recommended in</div>
-    <div class="big">4<span> of 30 answers</span></div>
-    <div class="rows" id="rows"></div>
-    <div class="ex">Illustrative report · fictional data, not client results</div>
-  </div>
-</div></section>
-
-<style>
-.honest{background:var(--acc);color:#fff}
-.honest h2{max-width:22ch}.honest p{max-width:62ch;font-size:20px;margin:20px 0 0}
-</style>
-<section class="band honest"><div class="in">
-  <h2>We'll never promise you a spot. Nobody honestly can.</h2>
-  <p>No one controls what AI recommends, and anyone who guarantees it isn't being straight with you. What we promise is the work, and honest numbers every month, so you can see exactly where you stand and judge it for yourself.</p>
-</div></section>
-
-<style>
-.founding{border:1px solid #ff5a2b70;background:#ff5a2b17;border-radius:16px;padding:16px 18px;margin:0 0 24px;position:relative}
-.founding-top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:11px;letter-spacing:.12em;font-weight:700;text-transform:uppercase;color:#ff815d;margin-bottom:9px}
-.founding-places{background:var(--acc);color:#161410;border-radius:999px;padding:4px 10px;letter-spacing:.06em;white-space:nowrap}
-.founding p{margin:0;font-size:15px;line-height:1.5;color:#ece9e2}
-.founding p strong{color:#fff}
-.founding .founding-ask{margin-top:7px;font-size:13px;color:#c6c3ba}
-.monitor .price-amount{margin-bottom:8px}
-.monitor-term{font-size:12px;color:var(--muted);margin:-2px 0 18px;line-height:1.5}
-.price-grid.four{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.price-grid.four .price-card{padding:26px 22px}
-.price-grid.four .price-card h3{font-size:clamp(25px,2.2vw,31px)}
-.price-grid.four .price-amount strong{font-size:clamp(46px,4vw,58px)}
-.price-grid.four .founding{padding:14px 15px}
-.founding-top{flex-wrap:wrap}
-@media(min-width:1181px){.price-grid.four .price-card h3{min-height:2.1em;display:flex;align-items:flex-end}.price-grid.four .plan-desc{min-height:4.9em}.price-grid.four .price-amount span{width:100%}.price-grid.four .plan-btn{font-size:14px;padding:12px 16px}}
-@media(max-width:1180px){.price-grid.four{grid-template-columns:repeat(2,minmax(0,1fr))}.price-grid.four .price-card.featured{grid-column:auto}.price-grid.four .price-card.featured .plan-list{grid-template-columns:1fr}.price-grid.four .price-amount strong{font-size:clamp(50px,6vw,66px)}}
-@media(max-width:620px){.price-grid.four{grid-template-columns:minmax(0,1fr)}.price-grid.four .price-card{padding:24px}}
-</style>
-<section class="band pricing" id="pricing" aria-labelledby="pricing-title"><div class="in">
-  <div class="price-heading"><div><div class="eyebrow section-kicker">06 / PRICING</div><h2 id="pricing-title">Start small.<br> <span class="dot">Get seen.</span></h2></div><p class="lead">Find out where you stand for free, get the full picture, or make AI visibility an ongoing priority. No VAT is charged.</p></div>
-  <div class="price-grid four">
-    <article class="price-card snapshot" id="snapshot">
-      <div class="price-top"><span class="price-tag">01 / START HERE</span><span class="plan-symbol" aria-hidden="true">↗</span></div>
-      <h3>Free snapshot</h3><p class="plan-desc">Curious what AI says about your business? Start here.</p>
-      <div class="price-amount"><strong>£0</strong><span>no obligation</span></div>
-      <ul class="plan-list"><li>3 relevant customer questions tested</li><li>A glimpse of your current AI visibility</li><li>1 actionable fix to improve your visibility</li></ul>
-      <a class="btn plan-btn" href="mailto:Joabe@getpicked.uk?subject=Free%20AI%20visibility%20snapshot&amp;body=Hi%20Picked%2C%0A%0AI%27d%20like%20a%20free%20snapshot.%0A%0ABusiness%20name%3A%20%0AWebsite%3A%20%0A">Get my free snapshot <span aria-hidden="true">↗</span></a>
-    </article>
-    <article class="price-card monitor">
-      <div class="price-top"><span class="price-tag">02 / KEEP WATCH</span><span class="plan-symbol" aria-hidden="true">◎</span></div>
-      <h3>Monitoring</h3>
-      <p class="plan-desc">We track what AI says about you every month. Your team makes the changes.</p>
-      <div class="price-amount"><strong>£399</strong><span>/ month · no VAT charged</span></div>
-      <div class="monitor-term">Month to month · cancel any time</div>
-      <ul class="plan-list"><li>Your key customer questions re-tested across ChatGPT, Claude and Gemini each month</li><li>A short report on who AI recommends instead of you</li><li>1 priority fix a month for your team to make</li><li>Upgrade whenever you want us to do the work</li></ul>
-      <a class="btn plan-btn" href="mailto:Joabe@getpicked.uk?subject=AI%20visibility%20monitoring%20-%20%C2%A3399%20a%20month">Ask about monitoring <span aria-hidden="true">↗</span></a>
-    </article>
-    <article class="price-card">
-      <div class="price-top"><span class="price-tag">03 / FULL PICTURE</span><span class="plan-symbol" aria-hidden="true">↗</span></div>
-      <h3>Full AI visibility check</h3>
-      <p class="plan-desc">Understand who AI recommends, why, and what you can improve.</p>
-      <div class="price-amount"><strong>£500</strong><span>one-off · no VAT charged</span></div>
-      <ul class="plan-list"><li>AI visibility across ChatGPT, Claude and Gemini</li><li>Customer questions and competitor comparison</li><li>Analysis of the sources referenced in AI answers</li><li>Detailed report and recommended next steps</li><li><span><b>£500 off your first month</b> if you join the programme within 30 days</span></li></ul>
-      <a class="btn plan-btn" href="mailto:Joabe@getpicked.uk?subject=Full%20AI%20visibility%20check%20-%20%C2%A3500">Get a full check <span aria-hidden="true">↗</span></a>
-    </article>
-    <article class="price-card featured">
-      <div class="price-top"><span class="price-tag">04 / ONGOING GROWTH</span><span class="plan-symbol" aria-hidden="true">✳</span></div>
-      <h3>Monthly programme</h3>
-      <p class="plan-desc">Build and track your AI visibility with ongoing improvements.</p>
-      <div class="price-amount"><small>Starting from</small><strong>£1,950</strong><span>/ month · no VAT charged</span></div>
-      <div class="commitment">3-month minimum · from £5,850 total, no VAT charged</div>
-      <div class="founding">
-        <div class="founding-top"><span>Founding offer</span><span class="founding-places">3 places</span></div>
-        <p><strong>£1,450 / month</strong> for your first 3 months, then £1,950. <strong>No minimum term</strong>, so you can leave whenever you like.</p>
-        <p class="founding-ask">In return: a named case study and a short testimonial.</p>
+<main id="main">
+<section class="band" id="services" aria-labelledby="services-title"><div class="in">
+  <div class="eyebrow kicker">01 / TWO SERVICES</div>
+  <h2 id="services-title">Pick the problem you want solved<span class="dot">.</span></h2>
+  <p class="lead">Two separate services with the same approach: find out what's really happening, fix the few things that matter, and report honest numbers.</p>
+  <div class="services">
+    <a class="svc reveal" href="/ai-visibility/">
+      <span class="eyebrow tag"><span class="signal"></span> GET FOUND</span>
+      <h3>Get recommended by AI platforms<span class="dot">.</span></h3>
+      <p>Find out how your brand appears when customers ask ChatGPT, Gemini, Claude and Perplexity who to buy from, then improve the pages, listings and articles those answers rely on.</p>
+      <div class="mini" aria-hidden="true">
+        <small>"Who's the best for this near me?" (illustrative)</small>
+        <div class="row">Competitor A <i>Named</i></div>
+        <div class="row hi">Your brand <i>Picked</i></div>
       </div>
-      <ul class="plan-list"><li><b>Full £500 check included</b></li><li>Monthly AI visibility and competitor tracking</li><li>Website content and listing improvements</li><li>Article outreach and genuine review support</li><li>Monthly progress report and next steps</li></ul>
-      <a class="btn plan-btn" href="mailto:Joabe@getpicked.uk?subject=Founding%20client%20place%20-%20monthly%20programme&amp;body=Hi%20Joabe%2C%0A%0AI%27m%20interested%20in%20a%20founding%20client%20place.%0A%0ABusiness%20name%3A%20%0AWebsite%3A%20%0A">Claim a founding place <span aria-hidden="true">↗</span></a>
-    </article>
-  </div>
-  <div class="price-foot"><div><strong>Not sure which option is right for you?</strong><p>Start with 3 questions and 1 actionable fix, on us.</p></div><a href="#snapshot" class="text-link">Explore the free snapshot <span aria-hidden="true">↗</span></a></div>
-</div></section>
-
-<style>
-.faq{max-width:860px}
-details{border-bottom:1px solid var(--line);padding:20px 0}
-summary{cursor:pointer;font-weight:600;font-size:20px;list-style:none;display:flex;justify-content:space-between;gap:16px;min-height:44px;align-items:center}
-summary::-webkit-details-marker{display:none}summary::after{content:"+";color:var(--acc);font-size:30px;line-height:1}
-details[open] summary::after{content:"−"}
-details p{color:var(--muted);margin:10px 0 0}
-summary:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
-</style>
-<section class="band" id="faq"><div class="in faq">
-  <div class="eyebrow section-kicker">07 / FAQs</div>
-  <h2>Good questions<span class="dot">.</span></h2>
-  <div style="margin-top:32px">
-    <details><summary>Couldn't I just ask ChatGPT myself?</summary><p>You could check a few questions, yes. What takes time is asking dozens of them across several AIs every month, working out why competitors come up instead, fixing it, and getting into the articles AI reads. That's the work we do for you.</p></details>
-    <details><summary>What kinds of brands do you work with?</summary><p>Any brand people might ask an AI about: shops, product brands, restaurants, salons and clinics, trades, travel, software and professional services. If customers can ask "who's the best at this?", it applies to you.</p></details>
-    <details><summary>Which AI tools do you cover?</summary><p>ChatGPT, Claude and Gemini as standard, plus Google's AI answers and Perplexity where they matter for your customers.</p></details>
-    <details><summary>How long before I see a difference?</summary><p>Some changes, like clearer pages and complete listings, can show up within weeks. Getting into articles and reviews takes longer. We track it monthly, so you'll always know where you stand.</p></details>
-    <details><summary>Is this the same as SEO?</summary><p>It's related, but different. SEO aims for a high position in a list of links. We aim to get you named in the answer itself, which depends more on what other trusted sites say about you.</p></details>
-    <details><summary>Do I need to rebuild my website?</summary><p>No. Most fixes are small changes to your existing pages and listings, and we write them for you.</p></details>
-    <details><summary>How much does it cost?</summary><p>The free snapshot is available with no obligation. A full AI visibility check costs £500, and if you join the monthly programme within 30 days, we take that £500 off your first month. Monitoring costs £399 a month, with no minimum term. The monthly programme starts at £1,950 a month with a three-month minimum (from £5,850 total), and the full check is included. No VAT is charged on any price.</p></details>
-    <details><summary>What is the founding client offer?</summary><p>We're taking on our first three monthly clients at £1,450 a month for the first three months, then £1,950 a month, with no VAT charged. There's no minimum term, so you can leave whenever you like. In return, we ask to write up what we did and what changed as a named case study, and for a short testimonial. The offer closes once the three places are filled.</p></details>
-    <details><summary>What's the difference between monitoring and the monthly programme?</summary><p>Monitoring tells you where you stand each month and the one thing to fix first, and your team makes the changes. In the monthly programme, we do the work for you: improving your pages and listings, reaching out to the articles AI reads, and supporting genuine reviews, as well as the same tracking and reports.</p></details>
-    <details><summary>What is included in the free snapshot?</summary><p>We test three relevant customer questions and provide one actionable fix. It’s a quick introduction to your AI visibility, not a full audit.</p></details>
-    <details><summary>How do I start?</summary><p>Email us your business name and website to request your free snapshot, or get in touch about the full check, monitoring or the monthly programme.</p></details>
+      <div class="meta"><span>Free snapshot</span><span>£500 full check</span><span>From £2,000/month</span></div>
+      <span class="go">Explore AI Visibility <b aria-hidden="true">→</b></span>
+    </a>
+    <a class="svc reveal" href="/enquiry-recovery/">
+      <span class="eyebrow tag"><span class="signal"></span> GET CHOSEN</span>
+      <h3>Turn missed opportunities into booked consultations<span class="dot">.</span></h3>
+      <p>For premium businesses, starting with independent kitchen showrooms. We reconnect with eligible past enquiries, personally and in your voice, and book the ones who are ready into your diary.</p>
+      <div class="mini" aria-hidden="true">
+        <small>Enquiry from the spring (illustrative)</small>
+        <div class="row">Follow-up sent from your inbox <i>Replied</i></div>
+        <div class="row hi">Design consultation, Saturday 10:00 <i>Booked</i></div>
+      </div>
+      <div class="meta"><span>£350 14-day pilot</span><span>From £1,500/month</span></div>
+      <span class="go">Explore Enquiry Recovery <b aria-hidden="true">→</b></span>
+    </a>
   </div>
 </div></section>
 
-<style>
-.contact{background:var(--dark);color:#fff;position:relative;overflow:hidden}
-.contact::after{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:var(--acc);right:-260px;bottom:-320px;z-index:0}
-.contact .in{position:relative;z-index:1}
-@media(max-width:860px){.contact::after{width:220px;height:220px;right:-110px;bottom:-160px}}
-.contact h2{font-size:clamp(40px,6.5vw,84px);max-width:14ch}
-.contact p{color:#d0d0d0;max-width:52ch;margin:20px 0 30px;font-size:20px}
-.mail{display:inline-block;font-family:"Inter Tight",Inter,system-ui,sans-serif;font-size:clamp(24px,3.6vw,40px);font-weight:800;text-decoration:none;border-bottom:3px solid var(--acc);word-break:break-all}
-footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:88px;padding-top:24px;border-top:1px solid #2a2a2a;font-size:14px;color:#9a9a9a}
-</style>
-<section class="band contact" id="contact"><div class="in">
-  <div class="eyebrow section-kicker">08 / LET’S TALK</div>
-  <div class="contact-layout"><div><h2>Is AI picking you<span class="dot">?</span></h2>
-  <p>Find out before your next customer asks. Send us your website and we’ll test 3 customer questions and give you 1 actionable fix — completely free.</p>
-  <a class="btn contact-btn" href="mailto:Joabe@getpicked.uk?subject=Free%20AI%20visibility%20snapshot">Request a free snapshot <span aria-hidden="true">↗</span></a><br>
-  <a class="mail" href="mailto:Joabe@getpicked.uk">Joabe@getpicked.uk</a></div><img class="contact-brand" alt="Picked brand logo" src="data:image/png;base64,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7+/WrduIESNK/aosy0VFRVOmTAlyX3Rd11VVrV+//jXXXNO1a9cePXq0b98+Kirq/GNOzCdjcXHx4cOH9+7d+80336xfv/63336z2WxVs7uwYRiapg0fPvzaa68tK84VRfn000/XrVtXVpXMVxobG9utW7du3bpdd911V199dXx8/Pmv1AxX8x3597//vXnz5m3btp05c8blclWgMaFpmq7r7dq1u+mmm2677bbOnTtHRUU5nc6S98Xr9Z48eXL79u1ff/312rVrT5w4UTJtj929UBZCJaKY/9Rvuumm66+/vqwy27ZtMw8IUVW1Xr16Y8eOHTJkSJ06dcoq73K52rVr165duxEjRixcuPDtt982Hy5lldc0rXnz5oMGDSqrgN/vnz59+pkzZ8oNFZ/Pl5iYOGDAgJEjR15xxRVlfVKWZdl88rZv3759+/YPPPDAb7/9tnLlynnz5mVkZJz/lAwRn8/3+OOPT5s2zSLDNm7cmJaWVlZNVFWNjo6+9957R4wYcc0115T14zWn1blcrs6dO3fu3Hns2LG7d+9+++23V65cabbPgq+zGdXjxo0bMmRIXFxcqWXcbnezZs2aNWt23333/fLLLzNnzvzkk0/M3lFN08gVlIqB+ogiy7KmaWfOnLEoEx8fbxiGz+fr2rXrypUrx48fb5Eo54uOjn766adXrFjRtWtXn89nUdJ6u3iv11vu88gwDK/Xe/vtt69evXrmzJlt27a9pL6XJk2aPPXUU6tXrx49erTT6bTe3L6SvF5v796933jjDYtE+e6774YPH17q+SLmK+3Vq9eKFSsWLlzYo0eP4LPBZrN16tRp0aJFS5Ys6datm/WbckGdu3TpsmLFirFjx5aVKBe44oorUlNT33nnnejoaLOJE+S9UNsQKpFG07Ti4mKLAmbvfMeOHT/44IOOHTte6vXbt2//3nvvXXHFFdanyVaGOVlg5MiRixcvTklJqfB1kpOT33zzzQULFtSrV8/v94ur4H/5fL7OnTunpqZaPJr37NkzcuTIEydOXHwssTkzYtiwYR9//PG1115b4Wrccccdy5Ytu+eee6zfepPX6+3cufOiRYsq8O4/9thjc+bMcbvdnJiCshAqkcZshVgU8Hg8DRs2nDlzZrNmzSp2i1atWs2bN69hw4ahOMBK13WHw/Hyyy9Pnz49Jiam8hfs27fvBx980LRpU+G54vf7mzVrNnfu3MaNG5dV5siRIyNHjjxw4MDF7Q9d120225QpU955550gmwsWEhMTZ8+efccdd1i/+36/v127dgsXLmzRokXFbnTvvfdOnDhRVVVCBaUiVCKK2f1l/Vix2+2jRo3q3r17ZW7UvXv3Z555Rvhj2hzxnjx58jPPPCNwIKRnz56zZs2KiooSmIKBQCAhIWH27NkdOnQoq0xOTs6IESN+/PHHUvcXUFX1qaeeGjduXLmvVNM0VVXL7cSrU6fO3Llz27VrV1YjUtd1l8s1bdq01q1bW1/K2tixY6+77rrge9tQqzBQH2kMw7DumGrfvv1dd911/v/j9XozMjJ+++23QCDQuHHjVq1aBfPB+fHHH//000937tx5ca9OhXm93nvuueepp54qt2RRUdHRo0dPnz7tdrubNGlSv3596/K33Xbb+PHjX3nlFSHzYnVdVxRl2rRpt956a1llCgsLx44du2nTJo/Hc/FXfT7fTTfd9Nxzz1nfaMuWLatWrUpPT8/Pz3e5XMnJybfffvudd95Z1s+8YcOGkyZNGjJkiGEYF88HU1X1kUceufnmm8t7fZIkSYcOHTp48GBubm6dOnVatGhxfrs2JiZm+PDhAt93RBJCJdKYH/YtCpzfRlFV9f333//kk08yMjLMDg2Hw2HO9hk5cqT1AH5cXNyECRPKen5VgN/vb9Wq1WuvvWY9Un38+PGFCxd+/vnn2dnZmqbJspyQkNCzZ89HH330xhtvtPjGP/zhD5s3b960aVMl9yUzf8KTJk166KGHyirj9/v/9Kc/LV++3O12X/xVTdMaNWr05ptvxsbGlnWFvLy8yZMnL126NC8vr2RZj6ZpS5Ys6dWr1+uvv962bdtSv/Huu+++9957P/300wtepqZpTZs2/eMf/1juC9y8efO8efO+/fbbwsLCQCCgKEpMTMx111331FNP3XDDDWaZ5OTkcq+D2onurwgUZGd3UVHRqFGj/vjHP/7444/FxcXmsm2fz5eenj5lypQBAwYcOHDA+gp9+vRp3769qLlVuq4/9dRTLVu2tCizZ8+e++677y9/+cvevXuLiop8Pp/X6z127NhHH310//33v/vuuxbf63a7hw8frihKZQYDzB/R73//+/Hjx1uUefXVVxctWlTW8hG/3//YY4+1b9++rCv4fL5x48b99a9/9fl8Ho/H5XI5nU6n0+nxeGw225dffvnII4/s37+/1O+12Wx/+tOf6tWrd8EELVVV+/fvf9lll1m/wNTU1AEDBixfvjw3N9d8Z82jCpYvXz5gwIAFCxZYfztAqESgYB6ahmFMnTp1yZIl5gOrZIMTc9l8VFTUd999N3bs2Ly8PIuLuN3uW2+9VUioBAKBFi1a3H///RZlTp48+dRTT/3000/R0dHmSnKT3W73eDw+n++ll15au3atxRVuu+22lJSUylTY6/X269fvf/7nfyy60VJTU2fMmKEoSqmJout6nTp1HnjgAYu7fPzxx59++qkZIRd8SZZlj8ezb9++F154wev1lvrtbdq06dWr1/m9oIZhREdHX9DtebG1a9e++OKLxcXFHo+nZIMWc78Wj8dTVFT03HPPWf+EAUIl0ljv0VLiyy+/TE1NtViJHRUV9fXXXy9evNj6Or17946Jian8RKBAIDBgwICGDRtalJk1a9a2bdtKHaKQJElRFJ/PN23aNItptVFRUbfffnuFQ8Xr9fbo0WPWrFkW09KWLl360ksvWezNparqrbfe2qZNm7KukJeXN3fuXMlyozC3271hw4YNGzaUVaBfv37nj3kEAoE2bdp07dq1rPKSJBUUFLzyyivFxcVlLbhRFKWoqOjPf/5zTk6OxXVQyxEqtZHf709NTfV6vdbzjhRF+eCDD3Jzcy3KpKSkNG/evJKzqnRdT0hIsP7wfujQoc8++6zUIYoSTqdz586d33//vUWZG264ITo6ugIpqKpq69at586d26BBg7LKrFu3bvz48aqqltWOMQzD5XLdd999FoHx/fffZ2RkWA+Dy7KsquqqVavKeiG9evVq3rx5SXz6/f6bb745KirK4pqrVq3atWuX9YCT0+lMT0//7LPPLMqgliNUaqNdu3Zt2bKl3PFqRVEyMjK+++47izJRUVFt27atZKhomnb55Ze3atXKosz69euPHDliPXdLluXCwsJ///vf5n+ae4KpqlpcXFxQUHD27NkTJ05ERUXFxcVdaqj4/f569erNmTPHooWxdevWMWPG5OfnWyytNzfuvPrqqy3utXXr1uLi4nLnPjgcjm3bthUUFJT61bp163bp0sUMFTPJLIZwzDKrV68Opg0ny/KyZctCtJgUEYDZX7XRxo0b8/PzrT/1S5Iky7LX6/3+++8t+uJlWW7RokUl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fSsDgcAVV1xxqbtJ+g1JkqQYu+SUZUOSfLpRpEuGJDnpQos4fFyojW6++ebLL7+83AUrmqY1atTI+rjAwsLCX375pZKhoijKjh07CgsLLcr06tUrPj6+3H4hTdO6d+9e1lfNaW/79++vTIVtNtvZs2enTZtmMZLUoEGD559/3m63X9ChZLPZ8vLy0tPTLa5/4403NmjQIJjGiq7rJTvc+P1+s6/P7OXz+/0lV5Bluaio6JdffrG4lKIoPXv2DKbbzTCMgQMHlrsf83/LS5LfkDpF2/6nhfPjKz1r2rtXtnMvvtL9SgvndbE21ZCEDX+heiBUaqN69eoNGjSo3PUQfr9/0KBBSUlJFmV279597NixSoaK3W7PysrasmWLRZkOHTrccsst1gMDuq7HxcX169fPoszevXsPHz5cyQq7XK7169f/4x//sChzzz339O3b94IKm0tGvvzyS4tvTEpKuvfee4N5d1q3br1ixYply5YtWrRo5syZL7744pgxYx555JE+ffp06dKlUaNG55fftm2b9ZDJAw880LBhQ+uPGn6///LLL3/wwQet61bCzKgnGykftXUPTXJ0irEluWxN3bausfahjRzvtXEPaaiUFENkIFRqqSFDhnTq1MniGW2enjt06FDr66xataqwsLCSE4HMR+3ixYstnnp2u/3pp59OTEy0eOoVFxffd9991rvor169Oj8/v/IV1nX9rbfesjitXVGUP//5z0lJSRe0ORwOx+eff37s2DGL648aNSo5OdkiV8xDLYcNG9atW7eePXvec889v//97ydNmvTmm2++9957n3322bp160aNGlXSlnI4HJs3b7a+6WWXXfbEE0/4/f6y3gVzieuzzz5bv359i+v8t5KSpBvS2CaO55u5YuxysS75DUkzJM2Q/IZUpEnRdnlKC9eYxg6D9koEIVRqqUaNGk2fPr1u3bo+n++Ch4i5g2R8fPyMGTOaNWtmcZG8vLwvv/xSyHoFp9P51Vdf7dmzx6JMjx49XnrpJVmWL37wmec53nDDDZMnT7YYgT958uTf//53IUtAHA7Hnj175s2bZ1HmyiuvHDt27AUpaLfbs7OzrceHWrZsOX369Pj4+IvfHUmSNE0rKioaNGjQo48+Wuq3m91uy5YtK/leu91+/PjxjRs3Wr+o8ePH9+vXr9SFR+bCpueff37w4MHWFzHJsuw3pDsS7aMaO80guZhmSIYhjW7i7JNo95MqkYJQqb1uuOGGpUuXdu/e3TCMknm35gOla9euS5cu/d3vfmd9hQ0bNmRmZgp5RpsDFfPnz7cuNnLkyHnz5rVo0cLv95vjB+bkLo/HM2rUqE8++cRiAFySpCVLlhw4cEBIhSVJcjgc8+fP37t3r0WZ4cOH9+jR4+JOsI8++igvL8/iG+++++6PP/64Y8eO5is1J0ObE9gSEhKefvrpmTNnWmwT+dlnn/3000/nTxPQdX3FihXWQzUxMTFz584dPXq0x+Mxf7bmr4TP52vQoMG77777/PPPB3mQl81uj7FJIxs7XDar3i1Nkpw2aXhjR4yNxkqEYPZXBLLuOj979mxcXJz5cf66665btWrV5s2bt27dah671KhRo+7du990003l7mubn58/a9YsTdNErax2uVxLliy5+eabLQ7ulSTpoYceuvXWW7/66qtdu3adOnXK4XBcdtllt99+e7mTXPft2zd79mxRiSJJkt1uP3ny5Ouvv75w4cKyfgjR0dGTJk164IEH/H5/SRPK6XT+9NNP06dPnzJlisX1b7rpptWrV2/YsGHLli1HjhwpKipq2rRpq1at+vbtaz356vDhw2+++ab0f+eDOZ3OjRs3fv31171797b43jp16syYMeOJJ57YtGnTr7/+mp+fX7du3bZt2956663nH0h85MiR+vXrlzWDTpZlya60i7JdGWVXyxsw8evSVVH2dlG2bfm6g0+5NR+hEoGs5/D861//atCgQY8ePcz/jI6O7tOnT58+fS71LgsXLkxLS7ukPaOsmf1akydP7tSp0+WXX25RskGDBo888sgjjzwS/MXz8vKeffbZ48ePC6ywJEkul2vVqlXr16+/8847yypz8803P/bYY3Pnzj1/xpTD4ZgzZ84NN9xw2223WVy/bt26gwYNGjRokKZpuq4Hs7RIVdXJkydnZmZecIaKLMter3f69Ok33XRTuT+EDh06dOjQoayvFhQUvPPOO5MnT7YIFdmuXBllc9ukcvu1DEly26S20bbv8vVg1/SjGuODQQSybjoYhvHmm2+Wu8OgtR07drz77rvCd39yOBwHDx4cM2aM9ZDypSoqKpowYcKmTZvEJor0nyCcNm2a9Y5e48ePb9269flTkG02m8/ne/755/fv3x/Mjex2ezCJouv6iy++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whAqAABhCBUAgDCECgBAGEIFACAMoQIAEIZQAQAIQ6gAAIQhVAAAwhAqAABhCBUAgDCECgBAGEIFACAMoQIAEIZQAQAIQ6gAAIQhVAAAwhAqAABhCBUAgDCECgBAGEIFACAMoQIAEIZQAQAIQ6gAAIQhVAAAwhAqAABhCBUAgDCECgBAGEIFACAMoQIAEIZQAQAIQ6gAAIQhVAAAwhAqAABhCBUAgDCECgBAGEIFACAMoQIAEIZQAQAIQ6gAAIQhVAAAwhAqAABhCBUAgDCECgBAGEIFACAMoQIAEIZQAQAIQ6gAAIQhVAAAwhAqAABhCBUAgDCECgBAGEIFACAMoQIAEIZQAQAIQ6gAAIQhVAAAwhAqAABhCBUAgDCECgBAGEIFACAMoQIAEIZQAQAIQ6gAAIQhVAAAwhAqAABhCBUAgDCECgBAGEIFACAMoQIAEIZQAQAIQ6gAAIQhVAAAwhAqAABhCBUAgDCECgBAGEIFACAMoQIAEIZQAQAIQ6gAAIQhVAAAwhAqAABhCBUAgDCECgBAGEIFACAMoQIAEIZQAQAIQ6gAAIQhVAAAwhAqAABhCBUAgDCECgBAGEIFACAMoQIAEIZQAQAIQ6gAAIQhVAAAwhAqAABhCBUAgDCECgBAGEIFACAMoQIAEIZQAQAIQ6gAAIQhVAAAwhAqAABhCBUAgDCECgBAGEIFACAMoQIAEIZQAQAIQ6gAAIQhVAAAwhAqAABhCBUAgDCECgBAGEIFACAMoQIAEIZQAQAIQ6gAAIQhVAAAwhAqAABhCBUAgDCECgBAGEIFACAMoQIAEIZQAQAIQ6gAAIQhVAAAwhAqAABhCBUAgDCECgBAGEIFACAMoQIAEIZQAQAIQ6gAAIQhVAAAwhAqAABhCBUAgDD/Dz26kvtwSru5AAAAAElFTkSuQmCC"></div>
-  <footer><span>© 2026 Picked · London</span><span>getpicked.uk</span></footer>
+<section class="band soft" aria-labelledby="why-title"><div class="in">
+  <div class="eyebrow kicker">02 / WHY PICKED</div>
+  <h2 id="why-title">Commercial work, measured honestly<span class="dot">.</span></h2>
+  <div class="grid-3">
+    <div class="card reveal"><span class="n">01</span><h3>Tied to revenue</h3><p>We measure what a managing director cares about: recommendations won and consultations booked. Not impressions or vanity dashboards.</p></div>
+    <div class="card reveal"><span class="n">02</span><h3>Small first step</h3><p>A free snapshot or a £350 pilot comes before any monthly fee, so you see the work and the numbers before committing.</p></div>
+    <div class="card reveal"><span class="n">03</span><h3>No borrowed credibility</h3><p>No fake logos, invented statistics or testimonials we haven't earned. If something can't be promised, we don't promise it.</p></div>
+  </div>
 </div></section>
 
-<script>
-{
-  const icons = {
-    eye: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
-    users: '<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><path d="M16 5a3 3 0 0 1 0 6M21 20c0-2-1-4-3-4.5"/>',
-    link: '<path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1"/><path d="M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/>',
-    pen: '<path d="M4 20h4L19 9l-4-4L4 16v4z"/>',
-    mega: '<path d="M3 10v4h4l7 4V6L7 10H3z"/><path d="M18 9a4 4 0 0 1 0 6"/>',
-    list: '<path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/>',
-    star: '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
-    chart: '<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',
-    chat: '<path d="M4 5h16v11H9l-5 4V5z"/>'
-  };
-  const inc = [
-    ['eye', 'Monthly AI tracking', 'The same real customer questions asked across ChatGPT, Claude and Gemini every month.'],
-    ['users', 'Competitor comparison', 'See who AI recommends instead of you, and how that changes over time.'],
-    ['link', 'Source analysis', 'Sources cited or referenced in AI answers in your market, so effort goes where it counts.'],
-    ['pen', 'Page rewrites', 'Product, service and about pages rewritten in the words customers actually use.'],
-    ['mega', 'Article outreach', 'We pitch you to the writers of the roundups and "best of" lists AI quotes.'],
-    ['list', 'Listings clean-up', 'Complete, consistent details on directories, marketplaces and retailers.'],
-    ['star', 'Review support', 'A simple system to collect genuine reviews that say what you\'re good at.'],
-    ['chat', 'Accuracy checks', 'We spot when AI gets your prices, products or details wrong, and work to correct it.'],
-    ['chart', 'Plain-English reports', 'One short report a month: what moved, what we did, what\'s next.']
-  ];
-  document.getElementById('inc').innerHTML = inc.map(([i, h, p]) =>
-    `<div><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${icons[i]}</svg></div><h3>${h}</h3><p>${p}</p></div>`).join('');
+<section class="band" id="about" aria-labelledby="about-title"><div class="in">
+  <div class="eyebrow kicker">03 / ABOUT</div>
+  <h2 id="about-title">A small, independent consultancy<span class="dot">.</span></h2>
+  <p class="lead">Picked is run by Joabe Naish from London. We're new, and we'd rather say so than pretend otherwise. That's why every service starts with a low-risk first step, and why our reports show the numbers as they are, good or bad.</p>
+  <p class="lead">You deal with the person doing the work. When we take on specialists as we grow, they work to the same written processes and the same standards on data protection.</p>
+</div></section>
 
-  const inds = [
-    ['Fashion and accessories', '"Best everyday shirt under £150?"'],
-    ['Beauty and skincare', '"Best vitamin C serum for sensitive skin?"'],
-    ['Home and furniture', '"Best sofa brand for a small flat?"'],
-    ['Food and drink', '"Best independent coffee roasters in the UK?"'],
-    ['Restaurants and bars', '"Best date night restaurant in Shoreditch?"'],
-    ['Health and fitness', '"Best physio in Manchester for running injuries?"'],
-    ['Trades and local services', '"Best landscaper near me for a garden redesign?"'],
-    ['Software and services', '"Best accounting software for freelancers?"']
-  ];
-  document.getElementById('inds').innerHTML = inds.map(([h, q]) => `<div class="ind"><h3>${h}</h3><p>${q}</p></div>`).join('');
+<section class="band darkband" aria-labelledby="approach-title"><div class="in">
+  <div class="eyebrow kicker">04 / OUR APPROACH</div>
+  <h2 id="approach-title">Understand. Act. <span class="dot">Measure.</span></h2>
+  <div class="steps">
+    <div class="step reveal"><span class="when">Understand</span><h3>Find the real gap</h3><p>Public research and a short call to establish where you stand today, with a baseline we both agree on.</p></div>
+    <div class="step reveal"><span class="when">Act</span><h3>Do the work</h3><p>Focused changes that move the number: clearer pages and listings, or personal follow-ups sent from your own inbox.</p></div>
+    <div class="step reveal"><span class="when">Measure</span><h3>Show what moved</h3><p>A plain-English report against the baseline: what changed, what didn't, and what we'd do next.</p></div>
+  </div>
+</div></section>
 
-  const rows = [['Competitor A', 19], ['Competitor B', 14], ['Competitor C', 9], ['Your brand', 4]];
-  const max = Math.max(...rows.map(r => r[1]));
-  document.getElementById('rows').innerHTML = rows.map(([n, v]) =>
-    `<div class="row${n === 'Your brand' ? ' me' : ''}"><span>${n}</span><div class="t"><div class="f" style="width:${v / max * 100}%"></div></div><span>${v}</span></div>`).join('');
+<section class="band" id="faq" aria-labelledby="faq-title"><div class="in faq">
+  <div><div class="eyebrow kicker">05 / FAQS</div><h2 id="faq-title">Good questions<span class="dot">.</span></h2></div>
+  <div>
+    <details><summary>Which service do I need?</summary><p>If you're worried customers can't find you, or that AI assistants recommend competitors instead, start with AI Visibility. If you already get enquiries but too few turn into appointments, start with Enquiry Recovery. Not sure? Email us and we'll tell you honestly.</p></details>
+    <details><summary>How much does it cost?</summary><p>AI Visibility: free snapshot, £500 full check, £399/month monitoring, or a monthly programme from £2,000. Enquiry Recovery: a £350 14-day pilot, then from £1,500/month. No VAT is charged.</p></details>
+    <details><summary>Do you guarantee results?</summary><p>No. Nobody can honestly guarantee what an AI recommends or whether a past enquiry books. We promise the work, careful handling of your data, and honest numbers you can judge for yourself.</p></details>
+    <details><summary>Do you have case studies?</summary><p>Not yet. We're a new business. We'll publish real case studies, with permission, once we have them. We will never invent them.</p></details>
+    <details><summary>How do you handle customer data?</summary><p>For Enquiry Recovery you stay the data controller and we act as your processor under a written agreement. Data stays in your systems and is never put into public AI tools. See our <a href="/privacy/">privacy notice</a>.</p></details>
+    <details><summary>How do I start?</summary><p>Email <a href="mailto:joabe@getpicked.uk">joabe@getpicked.uk</a> with your business name and website, and which service interests you. We'll reply within one working day.</p></details>
+  </div>
+</div></section>
 
-  const demos = [
-    ['ChatGPT', "What's the best everyday shirt under £150?", 'A big high street brand', 'Cheap and easy to find', 'Great fabric, loved by reviewers', 'A popular designer label', 'Pricier, but well made'],
-    ['Claude', 'Best vitamin C serum for sensitive skin?', 'A big skincare brand', 'Widely available', 'Gentle formula, strong reviews', 'A pharmacy favourite', 'Budget friendly'],
-    ['Gemini', 'Best date night restaurant in Shoreditch?', 'A famous chain', 'Reliable and central', 'Cosy, great for two', 'A well-reviewed bistro', 'Small menu, book ahead'],
-    ['ChatGPT', 'Best accounting software for freelancers?', 'A well-known platform', 'Lots of features', 'Simple, made for freelancers', 'A popular budget app', 'Cheapest option']
-  ];
-  const $ = id => document.getElementById(id);
-  const items = [...document.querySelectorAll('.chat li')];
-  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let k = 0;
-  function play() {
-    k = (k + 1) % demos.length;
-    const d = demos[k];
-    $('eng').textContent = d[0]; $('q').textContent = d[1];
-    $('a1').textContent = d[2]; $('r1').textContent = d[3]; $('r2').textContent = d[4];
-    $('a3').textContent = d[5]; $('r3').textContent = d[6];
-    $('ans').hidden = true; items.forEach(li => li.classList.remove('on'));
-    $('typing').hidden = false;
-    setTimeout(() => {
-      $('typing').hidden = true; $('ans').hidden = false;
-      items.forEach((li, i) => setTimeout(() => li.classList.add('on'), 150 + i * 220));
-    }, 1100);
-  }
-  const toggle = $('demo-toggle');
-  let interval = still ? null : setInterval(play, 5200);
-  let paused = still;
-  function syncToggle(){toggle.textContent = paused ? 'Play demo' : 'Pause demo';toggle.setAttribute('aria-pressed', String(paused));}
-  syncToggle();
-  toggle.addEventListener('click', () => {
-    paused = !paused;
-    if (paused) {clearInterval(interval);interval = null;}
-    else {play();interval = setInterval(play, 5200);}
-    syncToggle();
-  });
-}
-</script>
-
-<style id="picked-refresh">
-:root{--acc:#ff5a2b;--dark:#11110f;--paper:#f8f7f4;--ink:light-dark(#151512,#f4f3ef);--bg:light-dark(#fbfaf7,#121210);--soft:light-dark(#eeede8,#1b1b18);--line:light-dark(#deddd7,#343430);--muted:light-dark(#605f59,#b0afa7)}
-body{font-size:16px}h1,h2,h3{letter-spacing:-.045em}h2{font-size:clamp(38px,5.2vw,70px);line-height:1.01}.lead{font-size:18px;line-height:1.65}.band{padding:clamp(64px,8vw,116px) max(5vw,20px)}
-.eyebrow{font-size:11px;font-weight:700;letter-spacing:.14em;line-height:1.4}.section-kicker{color:var(--muted);margin-bottom:20px}.how .section-kicker,.contact .section-kicker{color:#b7b4ab}.signal{display:inline-block;width:8px;height:8px;background:var(--acc);border-radius:50%;box-shadow:0 0 0 4px #ff5a2b25;flex:none}
-.btn{gap:16px;justify-content:center;color:#161410;font-weight:700;font-size:15px;min-height:54px;transition:transform .2s,background .2s,box-shadow .2s}.btn:hover{transform:translateY(-2px);background:#ff774f;box-shadow:0 8px 22px #ff5a2b30}.btn.ghost:hover{background:#ffffff12}.btn span{font-size:19px;line-height:1}.hero{isolation:isolate;background:#10100e}.hero::before{width:900px;height:900px;right:-280px;top:-280px;background:radial-gradient(circle at 50% 50%,#f94a1d 0%,#c52d0b 37%,#3d190f 60%,transparent 71%);opacity:.85;z-index:-1}.hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(#ffffff0c 1px,transparent 1px),linear-gradient(90deg,#ffffff0c 1px,transparent 1px);background-size:64px 64px;mask-image:linear-gradient(90deg,transparent 25%,black 95%)}
-nav{max-width:1300px;padding:20px max(5vw,20px);border-bottom:1px solid #ffffff22}.logo{font-size:36px;line-height:1;letter-spacing:-.065em}nav .links{gap:23px;align-items:center;font-size:14px}nav .links a{opacity:1;color:#e0dfd8}nav .links a:hover{color:var(--acc)}nav .links .nav-cta{padding:9px 16px;border:1px solid #ffffff55;border-radius:999px;color:white}nav .links .nav-cta span{margin-left:6px;color:var(--acc)}
-.hgrid{max-width:1300px;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(26px,5vw,72px);padding:clamp(58px,8vw,114px) max(5vw,20px) clamp(65px,8vw,110px)}.hero-kicker{display:flex;gap:12px;align-items:center;color:#d2d0c9;margin-bottom:24px}.hgrid h1{font-size:clamp(64px,8.2vw,120px);line-height:.94;letter-spacing:-.045em}.hero-accent{color:var(--acc)}.hgrid p{font-size:19px;line-height:1.55;color:#d4d2ca}.hero-note{font-size:12px;color:#b4b1a9;margin-top:16px}.chat{border-radius:21px;box-shadow:0 34px 85px #0008,0 0 0 8px #ffffff10}.chat .body{min-height:345px}.chat li.you{border-color:#ff5a2b}.chat li.you em,.chat li.you .th{color:#161410}.demo-meta{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-top:17px;color:#fff;font-size:11px}.demo-meta>span{display:flex;gap:8px;align-items:center}.demo-meta .signal{width:6px;height:6px;background:#fff;box-shadow:none}.demo-meta button{background:#181816;color:white;border:1px solid #ffffff55;border-radius:99px;padding:6px 10px;font:inherit;cursor:pointer;white-space:nowrap}.demo-meta button:focus-visible{outline:2px solid white;outline-offset:3px}
-.strip{background:var(--acc);color:#141410;padding:18px max(5vw,20px)}.strip .in{gap:25px;align-items:center;flex-wrap:nowrap}.strip-label{font:700 10px/1.3 Inter,system-ui,sans-serif;letter-spacing:.1em;max-width:100px}.platforms{display:flex;flex:1;gap:20px;align-items:center;justify-content:space-between;font-size:clamp(16px,2.2vw,26px);flex-wrap:wrap}.platforms span{white-space:nowrap}
-.prob{gap:16px}.prob>div{border:1px solid var(--line);border-radius:20px;padding:26px;background:var(--bg)}.prob .n{font-size:60px;letter-spacing:-.08em}.prob h3{font-size:25px}.step{padding:32px;transition:border-color .2s,transform .2s}.step:hover{border-color:var(--acc);transform:translateY(-3px)}.step b{color:#171410}.step h3{font-size:42px}.inc{gap:12px;border:0;background:transparent;border-radius:0;overflow:visible}.inc>div{border:1px solid var(--line);border-radius:18px;transition:transform .2s,border-color .2s}.inc>div:hover,.ind:hover{border-color:var(--acc);transform:translateY(-3px)}.inc .ic{padding:0;background:#ff5a2b1c}.inc .ic svg{stroke:var(--acc)}.ind{transition:transform .2s,border-color .2s}.card{padding:36px;border:1px solid #302d28;box-shadow:0 18px 50px #0002}.honest{color:#181410}.honest h2{max-width:21ch}.honest p{color:#25150e}.contact-btn{margin-bottom:24px}.mail{font-size:clamp(22px,3vw,32px);word-break:normal;overflow-wrap:anywhere}
-.pricing{background:var(--soft);border-block:1px solid var(--line)}.price-heading{display:grid;grid-template-columns:1.4fr .65fr;gap:36px;align-items:end}.price-heading h2{max-width:22ch}.price-heading .lead{margin:0 0 3px}.price-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:44px;align-items:stretch}.price-card{display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-radius:24px;padding:clamp(25px,4vw,44px);position:relative;overflow:hidden}.price-card.featured{background:#151512;color:#fff;border:2px solid var(--acc);box-shadow:0 18px 44px #0002}.price-card.featured::before{content:"";position:absolute;right:-110px;top:-130px;width:330px;height:330px;background:radial-gradient(circle,#ff5a2b35,transparent 69%);pointer-events:none}.price-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}.price-tag{font-size:11px;letter-spacing:.12em;font-weight:700;color:var(--muted)}.featured .price-tag{color:#ff815d}.plan-symbol{font-size:27px;line-height:1;color:var(--acc)}.price-card h3{font-size:clamp(27px,3vw,39px);line-height:1.05}.plan-desc{margin:12px 0 27px;color:var(--muted);min-height:3.2em}.featured .plan-desc{color:#c6c3ba}.price-amount{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:26px;line-height:1}.price-amount strong{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-size:clamp(58px,6.4vw,91px);font-weight:900;letter-spacing:-.045em;font-variant-numeric:tabular-nums}.featured .price-amount strong{color:var(--acc)}.price-amount small{font-size:12px;font-weight:600;color:var(--muted);width:100%;margin-bottom:0}.featured .price-amount small,.featured .price-amount span{color:#c6c3ba}.price-amount span{font-size:14px;color:var(--muted)}.plan-list{margin:0 0 30px;padding:23px 0 0;border-top:1px solid var(--line);list-style:none;display:grid;gap:14px;font-size:15px}.featured .plan-list{border-color:#393933}.plan-list li{display:flex;gap:10px;align-items:baseline}.plan-list li::before{content:"✓";font-weight:700;color:var(--acc);flex:none}.plan-btn{margin-top:auto;justify-content:space-between;background:var(--ink);color:var(--bg);border-radius:12px;min-height:56px;padding:12px 20px}.plan-btn:hover{background:var(--ink);box-shadow:0 8px 20px #0002}.featured .plan-btn{background:var(--acc);color:#161410}.featured .plan-btn:hover{background:#ff774f}.price-foot{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:20px;border:1px solid var(--line);border-radius:16px;padding:22px 26px}.price-foot p{margin:2px 0 0;color:var(--muted);font-size:14px}.text-link{font-weight:700;text-decoration:none;border-bottom:2px solid var(--acc);white-space:nowrap}.text-link:hover{color:var(--acc)}
-@media(max-width:980px){.hgrid h1{font-size:clamp(64px,8.5vw,104px)}nav .links{gap:14px}.price-heading{grid-template-columns:1fr;gap:12px}.price-heading .lead{max-width:60ch}.price-amount strong{font-size:clamp(54px,7vw,78px)}}
-@media(max-width:860px){.hgrid{grid-template-columns:1fr;gap:45px}.hgrid h1{font-size:clamp(68px,12vw,112px)}.hero::before{width:700px;height:700px;right:-400px;top:80px}.hero-break{display:none}.chat{max-width:570px}.demo-meta{max-width:570px}.strip .in{align-items:flex-start}.platforms{justify-content:flex-start}.price-grid{gap:14px}.inc{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:620px){nav{align-items:flex-start;gap:16px}nav .links{width:100%;gap:8px 17px;font-size:13px}nav .links .nav-cta{padding:4px 9px}.hgrid{padding-top:46px}.hgrid h1{font-size:clamp(61px,13vw,80px)}.hgrid p{font-size:17px}.ctas{gap:9px}.ctas .btn{padding:0 16px;min-height:50px;font-size:14px;gap:9px}.chat .body{min-height:345px;padding:15px 12px 6px}.chat li{gap:8px;padding:8px}.chat li .th{width:30px;height:30px}.chat li.you em{padding:3px 7px;font-size:10px}.chat li b{font-size:14px}.chat li small{font-size:12px}.strip .in{display:block}.strip-label{display:block;max-width:none;margin-bottom:10px}.platforms{gap:8px 17px;font-size:17px}.price-grid,.inc{grid-template-columns:1fr}.plan-desc{min-height:0}.price-card{padding:26px}.price-amount strong{font-size:72px}.price-foot{align-items:flex-start;flex-direction:column;padding:20px}.card{padding:22px}.row{grid-template-columns:104px minmax(0,1fr) 22px;gap:7px}.hero-note{max-width:32ch}.contact .btn{max-width:100%}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
-<style id="conversion-refresh">
-.logo{display:inline-flex;align-items:center;gap:0}.brand-mark{width:36px;height:36px;object-fit:cover;border-radius:50%;margin-right:9px}.price-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.price-card{padding:28px 24px}.price-card h3{font-size:clamp(26px,2.5vw,35px)}.price-amount strong{font-size:clamp(49px,5vw,72px)}.price-amount{margin-bottom:18px}.price-amount span{font-size:12px}.plan-desc{min-height:4.7em;font-size:15px}.plan-btn{font-size:14px;padding:12px 14px}.commitment{font-size:12px;color:#ddd8d0;margin:-2px 0 18px;line-height:1.5}.snapshot{border:2px solid var(--line)}.snapshot .price-amount strong{color:var(--ink)}.contact-layout{display:grid;grid-template-columns:1.5fr .75fr;align-items:center;gap:45px}.contact-brand{display:block;width:100%;max-width:290px;justify-self:center;border-radius:26px;border:1px solid #ffffff22;box-shadow:0 25px 60px #0004}.contact h2{max-width:14ch}.contact p{max-width:48ch}.hero-note{color:#e3dfd8}.hero .ctas .btn:first-child{box-shadow:0 8px 40px #ff5a2b35}.hero .ctas .btn:first-child:hover{box-shadow:0 8px 40px #ff5a2b65}.price-card.featured .plan-list b{color:#fff}.price-card{scroll-margin-top:24px}
-@media(max-width:1000px){.price-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.price-card.featured{grid-column:1/-1}.price-card.featured .plan-list{grid-template-columns:1fr 1fr}.plan-desc{min-height:0}}
-@media(max-width:620px){.price-grid{grid-template-columns:1fr}.price-card.featured .plan-list{grid-template-columns:1fr}.price-amount strong{font-size:66px}.contact-layout{grid-template-columns:1fr;gap:24px}.contact-brand{width:160px;justify-self:start}.price-card{padding:24px}.brand-mark{width:32px;height:32px}}
-</style>
+<section class="band contact" id="contact" aria-labelledby="contact-title"><div class="in">
+  <div class="eyebrow kicker">06 / LET'S TALK</div>
+  <h2 id="contact-title">Tell us what you want to fix<span class="dot">.</span></h2>
+  <p class="lead">Send your business name and website. You'll get a straight answer on whether we can help, and the smallest sensible first step.</p>
+  <div class="ctas">
+    <a class="btn" href="mailto:joabe@getpicked.uk?subject=Free%20AI%20visibility%20snapshot&amp;body=Business%20name%3A%20%0AWebsite%3A%20">Free AI visibility snapshot <span aria-hidden="true">↗</span></a>
+    <a class="btn ghost" href="mailto:joabe@getpicked.uk?subject=Enquiry%20Recovery%20pilot&amp;body=Showroom%20name%3A%20%0AWebsite%3A%20%0ARough%20enquiries%20per%20month%3A%20">Ask about a recovery pilot <span aria-hidden="true">↗</span></a>
+  </div>
+  <a class="mail" href="mailto:joabe@getpicked.uk">joabe@getpicked.uk</a>
+  <div class="site-foot">
+    <span>© <span data-year>2026</span> Picked · Joabe Naish · London</span>
+    <div class="foot-links"><a href="/ai-visibility/">AI Visibility</a><a href="/enquiry-recovery/">Enquiry Recovery</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div>
+  </div>
+</div></section>
+</main>
+<script src="/assets/site.js" defer></script>
 </body>
 </html>

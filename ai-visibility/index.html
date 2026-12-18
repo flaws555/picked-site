@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Visibility | Picked: be the brand AI picks</title>
+<link rel="icon" href="/assets/picked-icon.png">
+<meta name="claude:search" content="A one-page website for Picked, an agency that helps brands in any industry get recommended by AI assistants like ChatGPT, Claude and Gemini. It shows a live-style AI chat cycling through example questions, explains the problem, the check-fix-prove process, everything included, industries served, a sample report, honest FAQs and a contact email. Bold black, white and orange agency landing page.">
+<meta name="description" content="Picked helps brands get recommended when people ask ChatGPT, Claude and Gemini what to buy, where to go and who to use. Free snapshot, £500 full check, monitoring and monthly programme.">
+<link rel="canonical" href="https://getpicked.uk/ai-visibility/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Picked"><meta property="og:url" content="https://getpicked.uk/ai-visibility/">
+<meta property="og:title" content="AI Visibility | Picked"><meta property="og:description" content="Find out what ChatGPT, Claude and Gemini say about your brand, then earn a place in the answer.">
+<meta property="og:image" content="https://getpicked.uk/assets/picked-mark.png"><meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"AI Visibility","serviceType":"AI search visibility consultancy","url":"https://getpicked.uk/ai-visibility/","areaServed":"GB","provider":{"@type":"Organization","name":"Picked","url":"https://getpicked.uk/","email":"joabe@getpicked.uk"},"offers":[{"@type":"Offer","name":"Free snapshot","price":"0","priceCurrency":"GBP"},{"@type":"Offer","name":"Monitoring","price":"399","priceCurrency":"GBP","description":"Per month, no VAT charged"},{"@type":"Offer","name":"Full AI visibility check","price":"500","priceCurrency":"GBP","description":"One-off, no VAT charged"},{"@type":"Offer","name":"Monthly programme","price":"2000","priceCurrency":"GBP","description":"From, per month, 3-month minimum, no VAT charged"}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f0f0f);--ink:light-dark(#111111,#f2f2f2);--muted:light-dark(#5f5f5f,#a6a6a6);--line:light-dark(#e5e5e5,#2a2a2a);--soft:light-dark(#f4f4f2,#181818);--dark:#0d0d0d;--acc:#ff4a1c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;line-height:1.02;margin:0;letter-spacing:-.02em}
+h2{font-size:clamp(34px,5vw,60px);font-weight:900;max-width:18ch}
+a{color:inherit}
+.band{padding:clamp(56px,8vw,120px) max(5vw,16px)}.in{max-width:1200px;margin:0 auto}
+.lead{color:var(--muted);max-width:60ch;margin:18px 0 0;font-size:19px}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:999px;background:var(--acc);color:#fff;text-decoration:none;font-weight:600;font-size:17px}
+.btn.ghost{background:transparent;border:1.5px solid #fff;color:#fff}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.dot{color:var(--acc)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--dark);color:#fff;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;width:900px;height:900px;border-radius:50%;background:var(--acc);right:-380px;top:-300px;opacity:.95}
+nav{position:relative;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:22px max(5vw,16px);max-width:1200px;margin:0 auto}
+.logo{font-family:"Inter Tight",sans-serif;font-weight:900;font-size:28px;letter-spacing:-.03em;text-decoration:none;color:#fff}
+nav .links{display:flex;gap:24px;flex-wrap:wrap;font-size:15px}nav .links a{text-decoration:none;color:#fff;opacity:.85}nav .links a:hover{opacity:1}
+.hgrid{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,5vw,72px);align-items:center;max-width:1200px;margin:0 auto;padding:clamp(28px,5vw,70px) max(5vw,16px) clamp(64px,9vw,130px)}
+@media(max-width:860px){.hgrid{grid-template-columns:minmax(0,1fr)}.hero::before{width:360px;height:360px;right:-200px;top:-210px}}
+.hgrid h1{font-size:clamp(46px,7.4vw,96px);font-weight:900}
+.hgrid p{color:#d6d6d6;font-size:20px;max-width:44ch;margin:24px 0 32px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.chat{background:#fff;color:#111;border-radius:26px;box-shadow:0 40px 90px rgba(0,0,0,.5),0 0 0 1px rgba(0,0,0,.06);overflow:hidden;font-size:15px}
+.chat .bar{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid #eee;background:#fafafa}
+.chat .bar i{width:10px;height:10px;border-radius:50%;background:#ddd;display:block}
+.chat .bar .eng{margin-left:auto;font-size:13px;font-weight:600;background:#fff;border:1px solid #e5e5e5;border-radius:999px;padding:4px 12px;display:flex;align-items:center;gap:6px}
+.chat .bar .eng::before{content:"";width:7px;height:7px;border-radius:50%;background:#22c55e}
+.chat .body{padding:20px 18px 8px;min-height:372px}
+.chat .q{background:#111;color:#fff;border-radius:20px 20px 6px 20px;padding:12px 16px;width:fit-content;max-width:85%;margin-left:auto;line-height:1.4}
+.chat .ai{display:flex;gap:10px;margin-top:18px;align-items:flex-start}
+.chat .av{width:30px;height:30px;border-radius:50%;background:#111;flex:none;display:grid;place-items:center}
+.chat .av svg{width:16px;height:16px;fill:#fff}
+.chat .msg{flex:1;min-width:0}
+.chat .typing{display:flex;gap:5px;padding:10px 0}
+.chat .typing span{width:7px;height:7px;border-radius:50%;background:#bbb;animation:bl 1s infinite}
+.chat .typing span:nth-child(2){animation-delay:.15s}.chat .typing span:nth-child(3){animation-delay:.3s}
+@keyframes bl{0%,80%,100%{opacity:.3;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+.hgrid .chat .intro{margin:4px 0 12px;color:#333;font-size:15px;max-width:none}
+[hidden]{display:none!important}
+.chat ol{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.chat li{display:flex;gap:12px;align-items:center;padding:10px 12px;border:1px solid #ececec;border-radius:14px;opacity:0;transform:translateY(6px);transition:opacity .35s,transform .35s}
+.chat li.on{opacity:1;transform:none}
+.chat li .th{width:38px;height:38px;border-radius:10px;background:#f1f1f1;flex:none;display:grid;place-items:center;font-weight:700;color:#999;font-size:14px}
+.chat li b{display:block;font-size:15px}.chat li small{display:block;color:#777;font-size:13px;line-height:1.35}
+.chat li.you{border:2px solid var(--acc);background:#fff6f3}
+.chat li.you .th{background:var(--acc);color:#fff}
+.chat li.you em{margin-left:auto;font-style:normal;font-size:12px;color:#fff;background:var(--acc);padding:4px 10px;border-radius:999px;font-weight:700;flex:none}
+.chat .input{display:flex;align-items:center;gap:10px;margin:8px 18px 18px;border:1px solid #e5e5e5;border-radius:999px;padding:8px 8px 8px 18px;color:#999;font-size:14px}
+.chat .input span{flex:1}
+.chat .input b{width:32px;height:32px;border-radius:50%;background:#111;display:grid;place-items:center}
+.chat .input svg{width:14px;height:14px;stroke:#fff;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.hgrid .ex{font-size:12px;color:#8a8a8a;margin-top:10px;text-align:right}
+.fade{transition:opacity .35s}
+</style>
+<header class="hero">
+  <nav aria-label="Main">
+    <a class="logo" href="/" aria-label="Picked home"><img class="brand-mark" src="/assets/picked-icon.png" alt="">picked<span class="dot">.</span></a>
+    <div class="links"><a href="/enquiry-recovery/">Enquiry Recovery</a><a href="#how">How it works</a><a href="#included">What’s included</a><a href="#pricing">Pricing</a><a href="#faq">FAQs</a><a class="nav-cta" href="#contact">Get in touch <span aria-hidden="true">↗</span></a></div>
+  </nav>
+  <div class="hgrid" id="top">
+    <div>
+      <div class="eyebrow hero-kicker"><span class="signal"></span> AI VISIBILITY FOR BRANDS</div>
+      <h1>Be the brand<br class="hero-break"> AI <span class="hero-accent">picks.</span></h1>
+      <p>Your next customer asks AI who to buy from. Does it name you — or your competition? We find out what ChatGPT, Claude and Gemini say about your brand, then help you earn a place in the conversation.</p>
+      <div class="ctas"><a class="btn" href="#snapshot">Get a free snapshot <span aria-hidden="true">↗</span></a><a class="btn ghost" href="#pricing">View pricing <span aria-hidden="true">↓</span></a></div>
+      <div class="hero-note">3 customer questions. 1 actionable fix. Completely free.</div>
+    </div>
+    <div>
+    <div class="chat" role="img" aria-label="An AI assistant answering a buying question, with your brand among its top recommendations">
+      <div class="bar"><i></i><i></i><i></i><span class="eng" id="eng">ChatGPT</span></div>
+      <div class="body">
+        <div class="q" id="q">What's the best everyday shirt under £150?</div>
+        <div class="ai">
+          <div class="av"><svg viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg></div>
+          <div class="msg">
+            <div class="typing" id="typing" hidden><span></span><span></span><span></span></div>
+            <div id="ans">
+              <p class="intro">Here are three good options:</p>
+              <ol>
+                <li class="on"><span class="th">1</span><div><b id="a1">A big high street brand</b><small id="r1">Cheap and easy to find</small></div></li>
+                <li class="on you"><span class="th">2</span><div><b>Your brand</b><small id="r2">Great fabric, loved by reviewers</small></div><em>Picked</em></li>
+                <li class="on"><span class="th">3</span><div><b id="a3">A popular designer label</b><small id="r3">Pricier, but well made</small></div></li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="input"><span>Ask anything…</span><b><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></b></div>
+    </div>
+    <div class="demo-meta"><span><span class="signal"></span> Example AI response · illustrative, not live</span><button id="demo-toggle" type="button" aria-pressed="false">Pause demo</button></div>
+    </div>
+  </div>
+</header>
+
+<style>
+.strip{background:var(--acc);color:#fff;padding:22px max(5vw,16px);font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:800;font-size:clamp(20px,2.6vw,30px)}
+.strip .in{display:flex;gap:28px;flex-wrap:wrap;justify-content:space-between}
+</style>
+<div class="strip"><div class="in"><span class="strip-label">PLATFORMS WE TRACK</span><div class="platforms"><span>ChatGPT</span><span>Claude</span><span>Gemini</span><span>Google AI answers</span><span>Perplexity</span></div></div></div>
+
+<style>
+.prob{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:48px}
+@media(max-width:860px){.prob{grid-template-columns:minmax(0,1fr)}}
+.prob div{border-top:4px solid var(--ink);padding-top:18px}
+.prob .n{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:900;font-size:56px;color:var(--acc);line-height:1}
+.prob h3{font-size:24px;margin:10px 0 8px}.prob p{margin:0;color:var(--muted)}
+</style>
+<section class="band"><div class="in">
+  <div class="eyebrow section-kicker">01 / THE SHIFT</div>
+  <h2>Your competitors could be getting recommended. Are you?</h2>
+  <p class="lead">For twenty years, being found meant ranking on Google. Now more and more people skip the search results and ask an AI assistant instead. It doesn't give ten links. It gives an answer, with a short list of names.</p>
+  <div class="prob">
+    <div><div class="n">1</div><h3>The list is short</h3><p>AI usually names just a handful of brands. If you’re missing from that shortlist, you could be missing a potential customer.</p></div>
+    <div><div class="n">2</div><h3>It's built from other sites</h3><p>AI forms its answers from reviews, articles, retailers, directories and forums, not just your own website.</p></div>
+    <div><div class="n">3</div><h3>You can't see it happening</h3><p>AI answers can vary, so a single search doesn’t tell the whole story. Most brands don’t know how often they’re recommended, or why a competitor appears instead.</p></div>
+  </div>
+</div></section>
+
+<style>
+.how{background:var(--dark);color:#fff}.how .lead{color:#bdbdbd}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:48px}
+@media(max-width:860px){.steps{grid-template-columns:minmax(0,1fr)}}
+.step{background:#1a1a1a;border-radius:22px;padding:30px;border:1px solid #2a2a2a}
+.step b{display:inline-block;font-family:"Inter Tight",Inter,system-ui,sans-serif;font-size:14px;background:var(--acc);color:#fff;padding:4px 12px;border-radius:999px;margin-bottom:18px}
+.step h3{font-size:34px;font-weight:900;margin-bottom:12px}.step p{margin:0 0 14px;color:#c9c9c9}
+.step ul{margin:0;padding-left:20px;color:#e6e6e6}.step li{margin:6px 0}
+</style>
+<section class="band how" id="how"><div class="in">
+  <div class="eyebrow section-kicker">02 / OUR APPROACH</div>
+  <h2>Check. Fix. <span class="dot">Prove.</span></h2>
+  <p class="lead">A simple process, repeated every month, so you always know where you stand and what's changing.</p>
+  <div class="steps">
+    <div class="step"><b>Week 1</b><h3>Check</h3><p>We find out exactly what AI says about you today.</p>
+      <ul><li>We write the real questions your customers ask</li><li>We ask them across ChatGPT, Claude and Gemini</li><li>We record who gets recommended, and how often</li><li>We examine the sources referenced in AI answers</li></ul></div>
+    <div class="step"><b>Weeks 2–4</b><h3>Fix</h3><p>We improve the things AI relies on when it decides who to name.</p>
+      <ul><li>Clearer product, service and about pages</li><li>Complete listings on directories and retailers</li><li>Outreach to get you into the roundups AI quotes</li><li>Help collecting genuine customer reviews</li></ul></div>
+    <div class="step"><b>Every month</b><h3>Prove</h3><p>We ask the same questions again and show you what moved.</p>
+      <ul><li>How often you're recommended, month by month</li><li>Where you stand against each competitor</li><li>What we did, and what comes next</li><li>All in a plain-English report</li></ul></div>
+  </div>
+</div></section>
+
+<style>
+.inc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--line);border:1px solid var(--line);border-radius:22px;overflow:hidden;margin-top:48px}
+@media(max-width:860px){.inc{grid-template-columns:minmax(0,1fr)}}
+.inc div{background:var(--bg);padding:28px}
+.inc h3{font-size:22px;margin-bottom:8px}.inc p{margin:0;color:var(--muted)}
+.inc .ic{width:44px;height:44px;border-radius:12px;background:var(--acc);margin-bottom:16px;display:grid;place-items:center}
+.inc .ic svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<section class="band" id="included"><div class="in">
+  <div class="eyebrow section-kicker">03 / THE WORK</div>
+  <h2>Everything that's included<span class="dot">.</span></h2>
+  <p class="lead">Our monthly programme combines research, practical improvements and reporting. You don’t need a marketing team or technical knowledge.</p>
+  <div class="inc" id="inc"></div>
+</div></section>
+
+<style>
+.who{background:var(--soft)}
+.inds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:48px}
+@media(max-width:980px){.inds{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.inds{grid-template-columns:minmax(0,1fr)}}
+.ind{background:var(--bg);border-radius:18px;padding:22px;border:1px solid var(--line)}
+.ind h3{font-size:20px;margin-bottom:10px}
+.ind p{margin:0;font-size:15px;color:var(--muted);font-style:italic}
+</style>
+<section class="band who" id="who"><div class="in">
+  <div class="eyebrow section-kicker">04 / WHO IT’S FOR</div>
+  <h2>For any brand people ask AI about<span class="dot">.</span></h2>
+  <p class="lead">If your customers could ask an AI assistant about what you sell, you should know what it says. Here are the kinds of questions we track.</p>
+  <div class="inds" id="inds"></div>
+</div></section>
+
+<style>
+.rep{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+@media(max-width:860px){.rep{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--dark);color:#fff;border-radius:24px;padding:28px}
+.card .big{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:900;font-size:clamp(64px,9vw,104px);line-height:1;color:var(--acc)}
+.card .big span{font-size:.35em;color:#bdbdbd;font-weight:600}
+.rows{margin-top:22px;display:grid;gap:10px}
+.row{display:grid;grid-template-columns:120px minmax(0,1fr) 28px;gap:12px;align-items:center;font-size:14px}
+.row .t{height:20px;background:#262626;border-radius:4px}.row .f{height:100%;background:#8a8a8a;border-radius:4px}
+.row.me .f{background:var(--acc)}.row.me{font-weight:700}
+.card .ex{font-size:12px;color:#8a8a8a;margin-top:16px}
+.rep ul{padding-left:20px;margin:20px 0 0}.rep li{margin:8px 0}
+</style>
+<section class="band"><div class="in rep">
+  <div>
+    <div class="eyebrow section-kicker">05 / WHAT YOU’LL SEE</div>
+    <h2>A report you'll actually understand<span class="dot">.</span></h2>
+    <p class="lead">No jargon and no dashboards to learn. Every month you get a short report that answers four questions.</p>
+    <ul><li><b>How often</b> AI recommended you this month</li><li><b>Who</b> it recommended instead</li><li><b>Where</b> its answers came from</li><li><b>What</b> we're doing next</li></ul>
+  </div>
+  <div class="card" role="img" aria-label="Sample report showing your brand recommended in 4 of 30 answers, behind three competitors">
+    <div style="font-size:14px;color:#bdbdbd">Recommended in</div>
+    <div class="big">4<span> of 30 answers</span></div>
+    <div class="rows" id="rows"></div>
+    <div class="ex">Illustrative report · fictional data, not client results</div>
+  </div>
+</div></section>
+
+<style>
+.honest{background:var(--acc);color:#fff}
+.honest h2{max-width:22ch}.honest p{max-width:62ch;font-size:20px;margin:20px 0 0}
+</style>
+<section class="band honest"><div class="in">
+  <h2>We'll never promise you a spot. Nobody honestly can.</h2>
+  <p>No one controls what AI recommends, and anyone who guarantees it isn't being straight with you. What we promise is the work, and honest numbers every month, so you can see exactly where you stand and judge it for yourself.</p>
+</div></section>
+
+<style>
+.founding{border:1px solid #ff5a2b70;background:#ff5a2b17;border-radius:16px;padding:16px 18px;margin:0 0 24px;position:relative}
+.founding-top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:11px;letter-spacing:.12em;font-weight:700;text-transform:uppercase;color:#ff815d;margin-bottom:9px}
+.founding-places{background:var(--acc);color:#161410;border-radius:999px;padding:4px 10px;letter-spacing:.06em;white-space:nowrap}
+.founding p{margin:0;font-size:15px;line-height:1.5;color:#ece9e2}
+.founding p strong{color:#fff}
+.founding .founding-ask{margin-top:7px;font-size:13px;color:#c6c3ba}
+.monitor .price-amount{margin-bottom:8px}
+.monitor-term{font-size:12px;color:var(--muted);margin:-2px 0 18px;line-height:1.5}
+.price-grid.four{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.price-grid.four .price-card{padding:26px 22px}
+.price-grid.four .price-card h3{font-size:clamp(25px,2.2vw,31px)}
+.price-grid.four .price-amount strong{font-size:clamp(46px,4vw,58px)}
+.price-grid.four .founding{padding:14px 15px}
+.founding-top{flex-wrap:wrap}
+@media(min-width:1181px){.price-grid.four .price-card h3{min-height:2.1em;display:flex;align-items:flex-end}.price-grid.four .plan-desc{min-height:4.9em}.price-grid.four .price-amount span{width:100%}.price-grid.four .plan-btn{font-size:14px;padding:12px 16px}}
+@media(max-width:1180px){.price-grid.four{grid-template-columns:repeat(2,minmax(0,1fr))}.price-grid.four .price-card.featured{grid-column:auto}.price-grid.four .price-card.featured .plan-list{grid-template-columns:1fr}.price-grid.four .price-amount strong{font-size:clamp(50px,6vw,66px)}}
+@media(max-width:620px){.price-grid.four{grid-template-columns:minmax(0,1fr)}.price-grid.four .price-card{padding:24px}}
+</style>
+<section class="band pricing" id="pricing" aria-labelledby="pricing-title"><div class="in">
+  <div class="price-heading"><div><div class="eyebrow section-kicker">06 / PRICING</div><h2 id="pricing-title">Start small.<br> <span class="dot">Get seen.</span></h2></div><p class="lead">Find out where you stand for free, get the full picture, or make AI visibility an ongoing priority. No VAT is charged.</p></div>
+  <div class="price-grid four">
+    <article class="price-card snapshot" id="snapshot">
+      <div class="price-top"><span class="price-tag">01 / START HERE</span><span class="plan-symbol" aria-hidden="true">↗</span></div>
+      <h3>Free snapshot</h3><p class="plan-desc">Curious what AI says about your business? Start here.</p>
+      <div class="price-amount"><strong>£0</strong><span>no obligation</span></div>
+      <ul class="plan-list"><li>3 relevant customer questions tested</li><li>A glimpse of your current AI visibility</li><li>1 actionable fix to improve your visibility</li></ul>
+      <a class="btn plan-btn" href="mailto:Joabe@getpicked.uk?subject=Free%20AI%20visibility%20snapshot&amp;body=Hi%20Picked%2C%0A%0AI%27d%20like%20a%20free%20snapshot.%0A%0ABusiness%20name%3A%20%0AWebsite%3A%20%0A">Get my free snapshot <span aria-hidden="true">↗</span></a>
+    </article>
+    <article class="price-card monitor">
+      <div class="price-top"><span class="price-tag">02 / KEEP WATCH</span><span class="plan-symbol" aria-hidden="true">◎</span></div>
+      <h3>Monitoring</h3>
+      <p class="plan-desc">We track what AI says about you every month. Your team makes the changes.</p>
+      <div class="price-amount"><strong>£399</strong><span>/ month · no VAT charged</span></div>
+      <div class="monitor-term">Month to month · cancel any time</div>
+      <ul class="plan-list"><li>Your key customer questions re-tested across ChatGPT, Claude and Gemini each month</li><li>A short report on who AI recommends instead of you</li><li>1 priority fix a month for your team to make</li><li>Upgrade whenever you want us to do the work</li></ul>
+      <a class="btn plan-btn" href="mailto:Joabe@getpicked.uk?subject=AI%20visibility%20monitoring%20-%20%C2%A3399%20a%20month">Ask about monitoring <span aria-hidden="true">↗</span></a>
+    </article>
+    <article class="price-card">
+      <div class="price-top"><span class="price-tag">03 / FULL PICTURE</span><span class="plan-symbol" aria-hidden="true">↗</span></div>
+      <h3>Full AI visibility check</h3>
+      <p class="plan-desc">Understand who AI recommends, why, and what you can improve.</p>
+      <div class="price-amount"><strong>£500</strong><span>one-off · no VAT charged</span></div>
+      <ul class="plan-list"><li>AI visibility across ChatGPT, Claude and Gemini</li><li>Customer questions and competitor comparison</li><li>Analysis of the sources referenced in AI answers</li><li>Detailed report and recommended next steps</li><li><span><b>£500 off your first month</b> if you join the programme within 30 days</span></li></ul>
+      <a class="btn plan-btn" href="mailto:Joabe@getpicked.uk?subject=Full%20AI%20visibility%20check%20-%20%C2%A3500">Get a full check <span aria-hidden="true">↗</span></a>
+    </article>
+    <article class="price-card featured">
+      <div class="price-top"><span class="price-tag">04 / ONGOING GROWTH</span><span class="plan-symbol" aria-hidden="true">✳</span></div>
+      <h3>Monthly programme</h3>
+      <p class="plan-desc">Build and track your AI visibility with ongoing improvements.</p>
+      <div class="price-amount"><small>Starting from</small><strong>£2,000</strong><span>/ month · no VAT charged</span></div>
+      <div class="commitment">3-month minimum · from £6,000 total, no VAT charged</div>
+      <div class="founding">
+        <div class="founding-top"><span>Founding offer</span><span class="founding-places">3 places</span></div>
+        <p><strong>£1,450 / month</strong> for your first 3 months, then £2,000. <strong>No minimum term</strong>, so you can leave whenever you like.</p>
+        <p class="founding-ask">In return: a named case study and a short testimonial.</p>
+      </div>
+      <ul class="plan-list"><li><b>Full £500 check included</b></li><li>Monthly AI visibility and competitor tracking</li><li>Website content and listing improvements</li><li>Article outreach and genuine review support</li><li>Monthly progress report and next steps</li></ul>
+      <a class="btn plan-btn" href="mailto:Joabe@getpicked.uk?subject=Founding%20client%20place%20-%20monthly%20programme&amp;body=Hi%20Joabe%2C%0A%0AI%27m%20interested%20in%20a%20founding%20client%20place.%0A%0ABusiness%20name%3A%20%0AWebsite%3A%20%0A">Claim a founding place <span aria-hidden="true">↗</span></a>
+    </article>
+  </div>
+  <div class="price-foot"><div><strong>Not sure which option is right for you?</strong><p>Start with 3 questions and 1 actionable fix, on us.</p></div><a href="#snapshot" class="text-link">Explore the free snapshot <span aria-hidden="true">↗</span></a></div>
+</div></section>
+
+<style>
+.faq{max-width:860px}
+details{border-bottom:1px solid var(--line);padding:20px 0}
+summary{cursor:pointer;font-weight:600;font-size:20px;list-style:none;display:flex;justify-content:space-between;gap:16px;min-height:44px;align-items:center}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";color:var(--acc);font-size:30px;line-height:1}
+details[open] summary::after{content:"−"}
+details p{color:var(--muted);margin:10px 0 0}
+summary:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
+</style>
+<section class="band" id="faq"><div class="in faq">
+  <div class="eyebrow section-kicker">07 / FAQs</div>
+  <h2>Good questions<span class="dot">.</span></h2>
+  <div style="margin-top:32px">
+    <details><summary>Couldn't I just ask ChatGPT myself?</summary><p>You could check a few questions, yes. What takes time is asking dozens of them across several AIs every month, working out why competitors come up instead, fixing it, and getting into the articles AI reads. That's the work we do for you.</p></details>
+    <details><summary>What kinds of brands do you work with?</summary><p>Any brand people might ask an AI about: shops, product brands, restaurants, salons and clinics, trades, travel, software and professional services. If customers can ask "who's the best at this?", it applies to you.</p></details>
+    <details><summary>Which AI tools do you cover?</summary><p>ChatGPT, Claude and Gemini as standard, plus Google's AI answers and Perplexity where they matter for your customers.</p></details>
+    <details><summary>How long before I see a difference?</summary><p>Some changes, like clearer pages and complete listings, can show up within weeks. Getting into articles and reviews takes longer. We track it monthly, so you'll always know where you stand.</p></details>
+    <details><summary>Is this the same as SEO?</summary><p>It's related, but different. SEO aims for a high position in a list of links. We aim to get you named in the answer itself, which depends more on what other trusted sites say about you.</p></details>
+    <details><summary>Do I need to rebuild my website?</summary><p>No. Most fixes are small changes to your existing pages and listings, and we write them for you.</p></details>
+    <details><summary>How much does it cost?</summary><p>The free snapshot is available with no obligation. A full AI visibility check costs £500, and if you join the monthly programme within 30 days, we take that £500 off your first month. Monitoring costs £399 a month, with no minimum term. The monthly programme starts at £2,000 a month with a three-month minimum (from £6,000 total), and the full check is included. No VAT is charged on any price.</p></details>
+    <details><summary>What is the founding client offer?</summary><p>We're taking on our first three monthly clients at £1,450 a month for the first three months, then £2,000 a month, with no VAT charged. There's no minimum term, so you can leave whenever you like. In return, we ask to write up what we did and what changed as a named case study, and for a short testimonial. The offer closes once the three places are filled.</p></details>
+    <details><summary>What's the difference between monitoring and the monthly programme?</summary><p>Monitoring tells you where you stand each month and the one thing to fix first, and your team makes the changes. In the monthly programme, we do the work for you: improving your pages and listings, reaching out to the articles AI reads, and supporting genuine reviews, as well as the same tracking and reports.</p></details>
+    <details><summary>What is included in the free snapshot?</summary><p>We test three relevant customer questions and provide one actionable fix. It’s a quick introduction to your AI visibility, not a full audit.</p></details>
+    <details><summary>How do I start?</summary><p>Email us your business name and website to request your free snapshot, or get in touch about the full check, monitoring or the monthly programme.</p></details>
+  </div>
+</div></section>
+
+<style>
+.contact{background:var(--dark);color:#fff;position:relative;overflow:hidden}
+.contact::after{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:var(--acc);right:-260px;bottom:-320px;z-index:0}
+.contact .in{position:relative;z-index:1}
+@media(max-width:860px){.contact::after{width:220px;height:220px;right:-110px;bottom:-160px}}
+.contact h2{font-size:clamp(40px,6.5vw,84px);max-width:14ch}
+.contact p{color:#d0d0d0;max-width:52ch;margin:20px 0 30px;font-size:20px}
+.mail{display:inline-block;font-family:"Inter Tight",Inter,system-ui,sans-serif;font-size:clamp(24px,3.6vw,40px);font-weight:800;text-decoration:none;border-bottom:3px solid var(--acc);word-break:break-all}
+footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:88px;padding-top:24px;border-top:1px solid #2a2a2a;font-size:14px;color:#9a9a9a}
+</style>
+<section class="band contact" id="contact"><div class="in">
+  <div class="eyebrow section-kicker">08 / LET’S TALK</div>
+  <div class="contact-layout"><div><h2>Is AI picking you<span class="dot">?</span></h2>
+  <p>Find out before your next customer asks. Send us your website and we’ll test 3 customer questions and give you 1 actionable fix — completely free.</p>
+  <a class="btn contact-btn" href="mailto:Joabe@getpicked.uk?subject=Free%20AI%20visibility%20snapshot">Request a free snapshot <span aria-hidden="true">↗</span></a><br>
+  <a class="mail" href="mailto:Joabe@getpicked.uk">Joabe@getpicked.uk</a></div><img class="contact-brand" alt="Picked brand logo" src="/assets/picked-mark.png"></div>
+  <footer><span>© 2026 Picked · London</span><span class="foot-links"><a href="/">Home</a> · <a href="/enquiry-recovery/">Enquiry Recovery</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></span></footer>
+</div></section>
+
+<script>
+{
+  const icons = {
+    eye: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+    users: '<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><path d="M16 5a3 3 0 0 1 0 6M21 20c0-2-1-4-3-4.5"/>',
+    link: '<path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1"/><path d="M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/>',
+    pen: '<path d="M4 20h4L19 9l-4-4L4 16v4z"/>',
+    mega: '<path d="M3 10v4h4l7 4V6L7 10H3z"/><path d="M18 9a4 4 0 0 1 0 6"/>',
+    list: '<path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/>',
+    star: '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+    chart: '<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',
+    chat: '<path d="M4 5h16v11H9l-5 4V5z"/>'
+  };
+  const inc = [
+    ['eye', 'Monthly AI tracking', 'The same real customer questions asked across ChatGPT, Claude and Gemini every month.'],
+    ['users', 'Competitor comparison', 'See who AI recommends instead of you, and how that changes over time.'],
+    ['link', 'Source analysis', 'Sources cited or referenced in AI answers in your market, so effort goes where it counts.'],
+    ['pen', 'Page rewrites', 'Product, service and about pages rewritten in the words customers actually use.'],
+    ['mega', 'Article outreach', 'We pitch you to the writers of the roundups and "best of" lists AI quotes.'],
+    ['list', 'Listings clean-up', 'Complete, consistent details on directories, marketplaces and retailers.'],
+    ['star', 'Review support', 'A simple system to collect genuine reviews that say what you\'re good at.'],
+    ['chat', 'Accuracy checks', 'We spot when AI gets your prices, products or details wrong, and work to correct it.'],
+    ['chart', 'Plain-English reports', 'One short report a month: what moved, what we did, what\'s next.']
+  ];
+  document.getElementById('inc').innerHTML = inc.map(([i, h, p]) =>
+    `<div><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${icons[i]}</svg></div><h3>${h}</h3><p>${p}</p></div>`).join('');
+
+  const inds = [
+    ['Fashion and accessories', '"Best everyday shirt under £150?"'],
+    ['Beauty and skincare', '"Best vitamin C serum for sensitive skin?"'],
+    ['Home and furniture', '"Best sofa brand for a small flat?"'],
+    ['Food and drink', '"Best independent coffee roasters in the UK?"'],
+    ['Restaurants and bars', '"Best date night restaurant in Shoreditch?"'],
+    ['Health and fitness', '"Best physio in Manchester for running injuries?"'],
+    ['Trades and local services', '"Best landscaper near me for a garden redesign?"'],
+    ['Software and services', '"Best accounting software for freelancers?"']
+  ];
+  document.getElementById('inds').innerHTML = inds.map(([h, q]) => `<div class="ind"><h3>${h}</h3><p>${q}</p></div>`).join('');
+
+  const rows = [['Competitor A', 19], ['Competitor B', 14], ['Competitor C', 9], ['Your brand', 4]];
+  const max = Math.max(...rows.map(r => r[1]));
+  document.getElementById('rows').innerHTML = rows.map(([n, v]) =>
+    `<div class="row${n === 'Your brand' ? ' me' : ''}"><span>${n}</span><div class="t"><div class="f" style="width:${v / max * 100}%"></div></div><span>${v}</span></div>`).join('');
+
+  const demos = [
+    ['ChatGPT', "What's the best everyday shirt under £150?", 'A big high street brand', 'Cheap and easy to find', 'Great fabric, loved by reviewers', 'A popular designer label', 'Pricier, but well made'],
+    ['Claude', 'Best vitamin C serum for sensitive skin?', 'A big skincare brand', 'Widely available', 'Gentle formula, strong reviews', 'A pharmacy favourite', 'Budget friendly'],
+    ['Gemini', 'Best date night restaurant in Shoreditch?', 'A famous chain', 'Reliable and central', 'Cosy, great for two', 'A well-reviewed bistro', 'Small menu, book ahead'],
+    ['ChatGPT', 'Best accounting software for freelancers?', 'A well-known platform', 'Lots of features', 'Simple, made for freelancers', 'A popular budget app', 'Cheapest option']
+  ];
+  const $ = id => document.getElementById(id);
+  const items = [...document.querySelectorAll('.chat li')];
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let k = 0;
+  function play() {
+    k = (k + 1) % demos.length;
+    const d = demos[k];
+    $('eng').textContent = d[0]; $('q').textContent = d[1];
+    $('a1').textContent = d[2]; $('r1').textContent = d[3]; $('r2').textContent = d[4];
+    $('a3').textContent = d[5]; $('r3').textContent = d[6];
+    $('ans').hidden = true; items.forEach(li => li.classList.remove('on'));
+    $('typing').hidden = false;
+    setTimeout(() => {
+      $('typing').hidden = true; $('ans').hidden = false;
+      items.forEach((li, i) => setTimeout(() => li.classList.add('on'), 150 + i * 220));
+    }, 1100);
+  }
+  const toggle = $('demo-toggle');
+  let interval = still ? null : setInterval(play, 5200);
+  let paused = still;
+  function syncToggle(){toggle.textContent = paused ? 'Play demo' : 'Pause demo';toggle.setAttribute('aria-pressed', String(paused));}
+  syncToggle();
+  toggle.addEventListener('click', () => {
+    paused = !paused;
+    if (paused) {clearInterval(interval);interval = null;}
+    else {play();interval = setInterval(play, 5200);}
+    syncToggle();
+  });
+}
+</script>
+
+<style id="picked-refresh">
+:root{--acc:#ff5a2b;--dark:#11110f;--paper:#f8f7f4;--ink:light-dark(#151512,#f4f3ef);--bg:light-dark(#fbfaf7,#121210);--soft:light-dark(#eeede8,#1b1b18);--line:light-dark(#deddd7,#343430);--muted:light-dark(#605f59,#b0afa7)}
+body{font-size:16px}h1,h2,h3{letter-spacing:-.045em}h2{font-size:clamp(38px,5.2vw,70px);line-height:1.01}.lead{font-size:18px;line-height:1.65}.band{padding:clamp(64px,8vw,116px) max(5vw,20px)}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.14em;line-height:1.4}.section-kicker{color:var(--muted);margin-bottom:20px}.how .section-kicker,.contact .section-kicker{color:#b7b4ab}.signal{display:inline-block;width:8px;height:8px;background:var(--acc);border-radius:50%;box-shadow:0 0 0 4px #ff5a2b25;flex:none}
+.btn{gap:16px;justify-content:center;color:#161410;font-weight:700;font-size:15px;min-height:54px;transition:transform .2s,background .2s,box-shadow .2s}.btn:hover{transform:translateY(-2px);background:#ff774f;box-shadow:0 8px 22px #ff5a2b30}.btn.ghost:hover{background:#ffffff12}.btn span{font-size:19px;line-height:1}.hero{isolation:isolate;background:#10100e}.hero::before{width:900px;height:900px;right:-280px;top:-280px;background:radial-gradient(circle at 50% 50%,#f94a1d 0%,#c52d0b 37%,#3d190f 60%,transparent 71%);opacity:.85;z-index:-1}.hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(#ffffff0c 1px,transparent 1px),linear-gradient(90deg,#ffffff0c 1px,transparent 1px);background-size:64px 64px;mask-image:linear-gradient(90deg,transparent 25%,black 95%)}
+nav{max-width:1300px;padding:20px max(5vw,20px);border-bottom:1px solid #ffffff22}.logo{font-size:36px;line-height:1;letter-spacing:-.065em}nav .links{gap:23px;align-items:center;font-size:14px}nav .links a{opacity:1;color:#e0dfd8}nav .links a:hover{color:var(--acc)}nav .links .nav-cta{padding:9px 16px;border:1px solid #ffffff55;border-radius:999px;color:white}nav .links .nav-cta span{margin-left:6px;color:var(--acc)}
+.hgrid{max-width:1300px;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(26px,5vw,72px);padding:clamp(58px,8vw,114px) max(5vw,20px) clamp(65px,8vw,110px)}.hero-kicker{display:flex;gap:12px;align-items:center;color:#d2d0c9;margin-bottom:24px}.hgrid h1{font-size:clamp(64px,8.2vw,120px);line-height:.94;letter-spacing:-.045em}.hero-accent{color:var(--acc)}.hgrid p{font-size:19px;line-height:1.55;color:#d4d2ca}.hero-note{font-size:12px;color:#b4b1a9;margin-top:16px}.chat{border-radius:21px;box-shadow:0 34px 85px #0008,0 0 0 8px #ffffff10}.chat .body{min-height:345px}.chat li.you{border-color:#ff5a2b}.chat li.you em,.chat li.you .th{color:#161410}.demo-meta{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-top:17px;color:#fff;font-size:11px}.demo-meta>span{display:flex;gap:8px;align-items:center}.demo-meta .signal{width:6px;height:6px;background:#fff;box-shadow:none}.demo-meta button{background:#181816;color:white;border:1px solid #ffffff55;border-radius:99px;padding:6px 10px;font:inherit;cursor:pointer;white-space:nowrap}.demo-meta button:focus-visible{outline:2px solid white;outline-offset:3px}
+.strip{background:var(--acc);color:#141410;padding:18px max(5vw,20px)}.strip .in{gap:25px;align-items:center;flex-wrap:nowrap}.strip-label{font:700 10px/1.3 Inter,system-ui,sans-serif;letter-spacing:.1em;max-width:100px}.platforms{display:flex;flex:1;gap:20px;align-items:center;justify-content:space-between;font-size:clamp(16px,2.2vw,26px);flex-wrap:wrap}.platforms span{white-space:nowrap}
+.prob{gap:16px}.prob>div{border:1px solid var(--line);border-radius:20px;padding:26px;background:var(--bg)}.prob .n{font-size:60px;letter-spacing:-.08em}.prob h3{font-size:25px}.step{padding:32px;transition:border-color .2s,transform .2s}.step:hover{border-color:var(--acc);transform:translateY(-3px)}.step b{color:#171410}.step h3{font-size:42px}.inc{gap:12px;border:0;background:transparent;border-radius:0;overflow:visible}.inc>div{border:1px solid var(--line);border-radius:18px;transition:transform .2s,border-color .2s}.inc>div:hover,.ind:hover{border-color:var(--acc);transform:translateY(-3px)}.inc .ic{padding:0;background:#ff5a2b1c}.inc .ic svg{stroke:var(--acc)}.ind{transition:transform .2s,border-color .2s}.card{padding:36px;border:1px solid #302d28;box-shadow:0 18px 50px #0002}.honest{color:#181410}.honest h2{max-width:21ch}.honest p{color:#25150e}.contact-btn{margin-bottom:24px}.mail{font-size:clamp(22px,3vw,32px);word-break:normal;overflow-wrap:anywhere}
+.pricing{background:var(--soft);border-block:1px solid var(--line)}.price-heading{display:grid;grid-template-columns:1.4fr .65fr;gap:36px;align-items:end}.price-heading h2{max-width:22ch}.price-heading .lead{margin:0 0 3px}.price-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:44px;align-items:stretch}.price-card{display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-radius:24px;padding:clamp(25px,4vw,44px);position:relative;overflow:hidden}.price-card.featured{background:#151512;color:#fff;border:2px solid var(--acc);box-shadow:0 18px 44px #0002}.price-card.featured::before{content:"";position:absolute;right:-110px;top:-130px;width:330px;height:330px;background:radial-gradient(circle,#ff5a2b35,transparent 69%);pointer-events:none}.price-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}.price-tag{font-size:11px;letter-spacing:.12em;font-weight:700;color:var(--muted)}.featured .price-tag{color:#ff815d}.plan-symbol{font-size:27px;line-height:1;color:var(--acc)}.price-card h3{font-size:clamp(27px,3vw,39px);line-height:1.05}.plan-desc{margin:12px 0 27px;color:var(--muted);min-height:3.2em}.featured .plan-desc{color:#c6c3ba}.price-amount{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:26px;line-height:1}.price-amount strong{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-size:clamp(58px,6.4vw,91px);font-weight:900;letter-spacing:-.045em;font-variant-numeric:tabular-nums}.featured .price-amount strong{color:var(--acc)}.price-amount small{font-size:12px;font-weight:600;color:var(--muted);width:100%;margin-bottom:0}.featured .price-amount small,.featured .price-amount span{color:#c6c3ba}.price-amount span{font-size:14px;color:var(--muted)}.plan-list{margin:0 0 30px;padding:23px 0 0;border-top:1px solid var(--line);list-style:none;display:grid;gap:14px;font-size:15px}.featured .plan-list{border-color:#393933}.plan-list li{display:flex;gap:10px;align-items:baseline}.plan-list li::before{content:"✓";font-weight:700;color:var(--acc);flex:none}.plan-btn{margin-top:auto;justify-content:space-between;background:var(--ink);color:var(--bg);border-radius:12px;min-height:56px;padding:12px 20px}.plan-btn:hover{background:var(--ink);box-shadow:0 8px 20px #0002}.featured .plan-btn{background:var(--acc);color:#161410}.featured .plan-btn:hover{background:#ff774f}.price-foot{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:20px;border:1px solid var(--line);border-radius:16px;padding:22px 26px}.price-foot p{margin:2px 0 0;color:var(--muted);font-size:14px}.text-link{font-weight:700;text-decoration:none;border-bottom:2px solid var(--acc);white-space:nowrap}.text-link:hover{color:var(--acc)}
+@media(max-width:980px){.hgrid h1{font-size:clamp(64px,8.5vw,104px)}nav .links{gap:14px}.price-heading{grid-template-columns:1fr;gap:12px}.price-heading .lead{max-width:60ch}.price-amount strong{font-size:clamp(54px,7vw,78px)}}
+@media(max-width:860px){.hgrid{grid-template-columns:1fr;gap:45px}.hgrid h1{font-size:clamp(68px,12vw,112px)}.hero::before{width:700px;height:700px;right:-400px;top:80px}.hero-break{display:none}.chat{max-width:570px}.demo-meta{max-width:570px}.strip .in{align-items:flex-start}.platforms{justify-content:flex-start}.price-grid{gap:14px}.inc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){nav{align-items:flex-start;gap:16px}nav .links{width:100%;gap:8px 17px;font-size:13px}nav .links .nav-cta{padding:4px 9px}.hgrid{padding-top:46px}.hgrid h1{font-size:clamp(61px,13vw,80px)}.hgrid p{font-size:17px}.ctas{gap:9px}.ctas .btn{padding:0 16px;min-height:50px;font-size:14px;gap:9px}.chat .body{min-height:345px;padding:15px 12px 6px}.chat li{gap:8px;padding:8px}.chat li .th{width:30px;height:30px}.chat li.you em{padding:3px 7px;font-size:10px}.chat li b{font-size:14px}.chat li small{font-size:12px}.strip .in{display:block}.strip-label{display:block;max-width:none;margin-bottom:10px}.platforms{gap:8px 17px;font-size:17px}.price-grid,.inc{grid-template-columns:1fr}.plan-desc{min-height:0}.price-card{padding:26px}.price-amount strong{font-size:72px}.price-foot{align-items:flex-start;flex-direction:column;padding:20px}.card{padding:22px}.row{grid-template-columns:104px minmax(0,1fr) 22px;gap:7px}.hero-note{max-width:32ch}.contact .btn{max-width:100%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style id="conversion-refresh">
+.logo{display:inline-flex;align-items:center;gap:0}.brand-mark{width:36px;height:36px;object-fit:cover;border-radius:50%;margin-right:9px}.price-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.price-card{padding:28px 24px}.price-card h3{font-size:clamp(26px,2.5vw,35px)}.price-amount strong{font-size:clamp(49px,5vw,72px)}.price-amount{margin-bottom:18px}.price-amount span{font-size:12px}.plan-desc{min-height:4.7em;font-size:15px}.plan-btn{font-size:14px;padding:12px 14px}.commitment{font-size:12px;color:#ddd8d0;margin:-2px 0 18px;line-height:1.5}.snapshot{border:2px solid var(--line)}.snapshot .price-amount strong{color:var(--ink)}.contact-layout{display:grid;grid-template-columns:1.5fr .75fr;align-items:center;gap:45px}.contact-brand{display:block;width:100%;max-width:290px;justify-self:center;border-radius:26px;border:1px solid #ffffff22;box-shadow:0 25px 60px #0004}.contact h2{max-width:14ch}.contact p{max-width:48ch}.hero-note{color:#e3dfd8}.hero .ctas .btn:first-child{box-shadow:0 8px 40px #ff5a2b35}.hero .ctas .btn:first-child:hover{box-shadow:0 8px 40px #ff5a2b65}.price-card.featured .plan-list b{color:#fff}.price-card{scroll-margin-top:24px}
+@media(max-width:1000px){.price-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.price-card.featured{grid-column:1/-1}.price-card.featured .plan-list{grid-template-columns:1fr 1fr}.plan-desc{min-height:0}}
+@media(max-width:620px){.price-grid{grid-template-columns:1fr}.price-card.featured .plan-list{grid-template-columns:1fr}.price-amount strong{font-size:66px}.contact-layout{grid-template-columns:1fr;gap:24px}.contact-brand{width:160px;justify-self:start}.price-card{padding:24px}.brand-mark{width:32px;height:32px}}
+footer a{color:#cfcac0;text-decoration:none}footer a:hover{color:var(--acc)}
+</style>
+</body>
+</html>

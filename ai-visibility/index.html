@@ -80,7 +80,7 @@ nav .links{display:flex;gap:24px;flex-wrap:wrap;font-size:15px}nav .links a{text
 <header class="hero">
   <nav aria-label="Main">
     <a class="logo" href="/" aria-label="Picked home"><img class="brand-mark" src="/assets/picked-icon.png" alt="">picked<span class="dot">.</span></a>
-    <div class="links"><a href="/enquiry-recovery/">Enquiry Recovery</a><a href="#how">How it works</a><a href="#included">What’s included</a><a href="#pricing">Pricing</a><a href="#faq">FAQs</a><a class="nav-cta" href="#contact">Get in touch <span aria-hidden="true">↗</span></a></div>
+    <div class="links"><a href="/enquiry-recovery/">Enquiry Recovery</a><a href="#how">How it works</a><a href="#included">What’s included</a><a href="#estimate">Estimate</a><a href="#pricing">Pricing</a><a href="#faq">FAQs</a><a class="nav-cta" href="#contact">Get in touch <span aria-hidden="true">↗</span></a></div>
   </nav>
   <div class="hgrid" id="top">
     <div>
@@ -233,6 +233,73 @@ nav .links{display:flex;gap:24px;flex-wrap:wrap;font-size:15px}nav .links a{text
 </div></section>
 
 <style>
+.est .calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:44px;align-items:start}
+.est form{display:grid;gap:18px;border:1px solid var(--line);border-radius:24px;padding:clamp(22px,3vw,34px);background:var(--bg)}
+.est .field{display:grid;gap:8px}
+.est .field label{display:flex;justify-content:space-between;gap:12px;font-weight:600;font-size:14px}
+.est .field label output{font-family:"Inter Tight",sans-serif;font-weight:800;color:var(--acc);font-size:16px;white-space:nowrap}
+.est .hint{font-size:12px;color:var(--muted);line-height:1.45}
+.est input[type=range]{width:100%;accent-color:var(--acc);height:28px}
+.est input[type=number],.est select{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+.est .results{position:sticky;top:20px;border-radius:24px;padding:clamp(22px,3vw,34px);background:#151512;color:#fff;border:2px solid var(--acc)}
+.est .results h3{font-size:24px}
+.est .results dl{display:grid;grid-template-columns:1fr auto;gap:14px 18px;margin:22px 0 0;align-items:baseline}
+.est .results dt{color:#cfcbc2;font-size:15px}
+.est .results dd{margin:0;font-family:"Inter Tight",sans-serif;font-weight:900;font-size:clamp(22px,2.4vw,30px);letter-spacing:-.03em;text-align:right;font-variant-numeric:tabular-nums}
+.est .big{border-top:1px solid #33332f;padding-top:18px;margin-top:20px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.est .big span{color:#cfcbc2}
+.est .big strong{font-family:"Inter Tight",sans-serif;font-size:clamp(36px,4.4vw,56px);font-weight:900;letter-spacing:-.04em;color:var(--acc);font-variant-numeric:tabular-nums}
+.est .note{font-size:12px;color:#a9a59c;margin-top:18px;line-height:1.5}
+@media(max-width:860px){.est .calc{grid-template-columns:minmax(0,1fr)}.est .results{position:static}}
+</style>
+<section class="band est" id="estimate" aria-labelledby="estimate-title"><div class="in">
+  <div class="eyebrow section-kicker">06 / ESTIMATE</div>
+  <h2 id="estimate-title">What could being picked be worth<span class="dot">?</span></h2>
+  <p class="lead">A rough, back-of-envelope estimate using your own numbers. Nobody publishes reliable figures for how often people ask AI about a given business, so treat the first slider as your best guess. Change any of the numbers below.</p>
+  <div class="calc">
+    <form id="est-form" onsubmit="return false">
+      <div class="field"><label for="e-q">AI questions about your category, per month <output id="o-q" for="e-q"></output></label><input type="range" id="e-q" min="50" max="20000" step="50" value="1000"><span class="hint">e.g. “best family solicitor in Guildford” or “best everyday shirt under £150”, asked in ChatGPT, Claude, Gemini and similar.</span></div>
+      <div class="field"><label for="e-now">Answers you appear in today <output id="o-now" for="e-now"></output></label><input type="range" id="e-now" min="0" max="60" step="1" value="5"><span class="hint">Your free snapshot gives you a starting point for this.</span></div>
+      <div class="field"><label for="e-tgt">Answers you could appear in <output id="o-tgt" for="e-tgt"></output></label><input type="range" id="e-tgt" min="0" max="80" step="1" value="15"><span class="hint">Not guaranteed. Movement usually takes months, and some markets barely move.</span></div>
+      <div class="field"><label for="e-click">People who enquire or visit after seeing you named <output id="o-click" for="e-click"></output></label><input type="range" id="e-click" min="1" max="30" step="1" value="5"></div>
+      <div class="field"><label for="e-conv">Enquiries that become customers <output id="o-conv" for="e-conv"></output></label><input type="range" id="e-conv" min="1" max="80" step="1" value="20"></div>
+      <div class="field"><label for="e-val">Average customer value (£)</label><input type="number" id="e-val" min="0" step="50" value="1500" inputmode="numeric"><span class="hint">First purchase or first-year value, whichever you'd normally use.</span></div>
+      <div class="field"><label for="e-mar">Gross margin <output id="o-mar" for="e-mar"></output></label><input type="range" id="e-mar" min="5" max="90" step="1" value="40"></div>
+      <div class="field"><label for="e-fee">Compare against</label><select id="e-fee"><option value="399">Monitoring · £399 a month</option><option value="2000">Monthly programme · £2,000 a month</option></select></div>
+    </form>
+    <div class="results" aria-live="polite">
+      <h3>Estimated extra per month</h3>
+      <dl>
+        <dt>Extra times you're recommended</dt><dd id="x-rec">–</dd>
+        <dt>Extra enquiries or visits</dt><dd id="x-enq">–</dd>
+        <dt>Extra customers</dt><dd id="x-cust">–</dd>
+        <dt>Extra revenue</dt><dd id="x-rev">–</dd>
+        <dt>Extra gross profit</dt><dd id="x-prof">–</dd>
+        <dt>Customers needed to cover the fee</dt><dd id="x-be">–</dd>
+      </dl>
+      <div class="big"><span>Gross profit after fee</span><strong id="x-ret">–</strong></div>
+      <p class="note">Illustrative only, not a forecast or a promise. It uses the numbers you enter, not client results. AI answers change often, results usually take months, and nobody can guarantee a recommendation. Excludes your own time and any other costs.</p>
+    </div>
+  </div>
+</div></section>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var gbp=new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP',maximumFractionDigits:0});
+  var n1=function(x){return (Math.round(x*10)/10).toLocaleString('en-GB')};
+  function run(){
+    var q=+$('e-q').value,now=+$('e-now').value/100,tgt=+$('e-tgt').value/100,cl=+$('e-click').value/100,cv=+$('e-conv').value/100,v=Math.max(0,+$('e-val').value||0),m=+$('e-mar').value/100,fee=+$('e-fee').value;
+    $('o-q').textContent=q.toLocaleString('en-GB');$('o-now').textContent=Math.round(now*100)+'%';$('o-tgt').textContent=Math.round(tgt*100)+'%';$('o-click').textContent=Math.round(cl*100)+'%';$('o-conv').textContent=Math.round(cv*100)+'%';$('o-mar').textContent=Math.round(m*100)+'%';
+    var rec=Math.max(0,q*(tgt-now)),enq=rec*cl,cust=enq*cv,rev=cust*v,prof=rev*m,per=v*m;
+    $('x-rec').textContent=n1(rec);$('x-enq').textContent=n1(enq);$('x-cust').textContent=n1(cust);$('x-rev').textContent=gbp.format(rev);$('x-prof').textContent=gbp.format(prof);
+    $('x-be').textContent=per>0?n1(fee/per):'–';$('x-ret').textContent=gbp.format(prof-fee);
+  }
+  ['e-q','e-now','e-tgt','e-click','e-conv','e-val','e-mar','e-fee'].forEach(function(i){$(i).addEventListener('input',run);$(i).addEventListener('change',run)});
+  run();
+})();
+</script>
+
+<style>
 .founding{border:1px solid #ff5a2b70;background:#ff5a2b17;border-radius:16px;padding:16px 18px;margin:0 0 24px;position:relative}
 .founding-top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:11px;letter-spacing:.12em;font-weight:700;text-transform:uppercase;color:#ff815d;margin-bottom:9px}
 .founding-places{background:var(--acc);color:#161410;border-radius:999px;padding:4px 10px;letter-spacing:.06em;white-space:nowrap}
@@ -252,7 +319,7 @@ nav .links{display:flex;gap:24px;flex-wrap:wrap;font-size:15px}nav .links a{text
 @media(max-width:620px){.price-grid.four{grid-template-columns:minmax(0,1fr)}.price-grid.four .price-card{padding:24px}}
 </style>
 <section class="band pricing" id="pricing" aria-labelledby="pricing-title"><div class="in">
-  <div class="price-heading"><div><div class="eyebrow section-kicker">06 / PRICING</div><h2 id="pricing-title">Start small.<br> <span class="dot">Get seen.</span></h2></div><p class="lead">Find out where you stand for free, get the full picture, or make AI visibility an ongoing priority. No VAT is charged.</p></div>
+  <div class="price-heading"><div><div class="eyebrow section-kicker">07 / PRICING</div><h2 id="pricing-title">Start small.<br> <span class="dot">Get seen.</span></h2></div><p class="lead">Find out where you stand for free, get the full picture, or make AI visibility an ongoing priority. No VAT is charged.</p></div>
   <div class="price-grid four">
     <article class="price-card snapshot" id="snapshot">
       <div class="price-top"><span class="price-tag">01 / START HERE</span><span class="plan-symbol" aria-hidden="true">↗</span></div>
@@ -306,7 +373,7 @@ details p{color:var(--muted);margin:10px 0 0}
 summary:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
 </style>
 <section class="band" id="faq"><div class="in faq">
-  <div class="eyebrow section-kicker">07 / FAQs</div>
+  <div class="eyebrow section-kicker">08 / FAQs</div>
   <h2>Good questions<span class="dot">.</span></h2>
   <div style="margin-top:32px">
     <details><summary>Couldn't I just ask ChatGPT myself?</summary><p>You could check a few questions, yes. What takes time is asking dozens of them across several AIs every month, working out why competitors come up instead, fixing it, and getting into the articles AI reads. That's the work we do for you.</p></details>
@@ -334,7 +401,7 @@ summary:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
 footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:88px;padding-top:24px;border-top:1px solid #2a2a2a;font-size:14px;color:#9a9a9a}
 </style>
 <section class="band contact" id="contact"><div class="in">
-  <div class="eyebrow section-kicker">08 / LET’S TALK</div>
+  <div class="eyebrow section-kicker">09 / LET’S TALK</div>
   <div class="contact-layout"><div><h2>Is AI picking you<span class="dot">?</span></h2>
   <p>Find out before your next customer asks. Send us your website and we’ll test 3 customer questions and give you 1 actionable fix — completely free.</p>
   <a class="btn contact-btn" href="mailto:Joabe@getpicked.uk?subject=Free%20AI%20visibility%20snapshot">Request a free snapshot <span aria-hidden="true">↗</span></a><br>
